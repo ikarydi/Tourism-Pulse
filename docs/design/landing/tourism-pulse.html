@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tourism Pulse landing page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;background:#05070A}a{color:#3EF0B0}a:hover{color:#E1E8EE}
+.grid{background-color:#05070A;background-image:linear-gradient(#0A0E12 1px,transparent 1px),linear-gradient(90deg,#0A0E12 1px,transparent 1px);background-size:40px 40px}
+.bl{animation:bl 1.2s steps(2) infinite}.c{transform-origin:200px 180px}.fb{transform-box:fill-box;transform-origin:center}
+.tr1{animation:tsp 40s linear infinite}.tr2{animation:tsp 20s linear infinite reverse}.tw{animation:tsp 8s linear infinite}.tbr{animation:tbr 5s cubic-bezier(.37,0,.63,1) infinite alternate}
+.tln{stroke-dasharray:200;animation:tln 40s infinite}.tpk{animation:tpk 2s linear infinite}.tg1{animation:tg1 40s infinite}.tmd{animation:tmd 40s infinite}
+.act{stroke-dasharray:100;animation:act 40s infinite}.fc{stroke-dasharray:100;animation:fc 40s infinite}.band{animation:band 40s infinite}.am{animation:am 40s infinite}.hr{animation:hr 40s infinite}.tfr{animation:tfr 40s infinite}.tph{transform-origin:left;animation:tph 40s linear infinite}
+.t0{animation:t0 40s infinite}.t1{animation:t1 40s infinite}.t2{animation:t2 40s infinite}.t3{animation:t3 40s infinite}.t4{animation:t4 40s infinite}.t5{animation:t5 40s infinite}
+@keyframes tsp{to{transform:rotate(360deg)}}@keyframes tph{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes bl{50%{opacity:.2}}@keyframes tbr{from{opacity:.55;transform:scale(.97)}to{opacity:1;transform:scale(1.03)}}
+@keyframes tln{0%,7.5%{stroke-dashoffset:200;opacity:0;animation-timing-function:cubic-bezier(.16,1,.3,1)}14%,88%{stroke-dashoffset:0;opacity:.45;animation-timing-function:cubic-bezier(.7,0,.84,0)}96%,100%{stroke-dashoffset:200;opacity:0}}
+@keyframes tpk{0%{transform:translate(0,0);opacity:0}12%,88%{opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}@keyframes tg1{0%,12%{opacity:0}15%,30%{opacity:1}33%,100%{opacity:0}}
+@keyframes tmd{0%,30%{transform:scale(1)}33%{transform:scale(.94)}38%{transform:scale(1.1)}48%{transform:scale(1.08)}52%,100%{transform:scale(1)}}
+@keyframes act{0%,12%{stroke-dashoffset:100;opacity:0;animation-timing-function:cubic-bezier(.65,0,.35,1)}13%{opacity:1}30%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes fc{0%,50%{stroke-dashoffset:100;opacity:0;animation-timing-function:cubic-bezier(.16,1,.3,1)}51%{opacity:1}62%,88%{stroke-dashoffset:0;opacity:1}96%,100%{stroke-dashoffset:0;opacity:0}}
+@keyframes band{0%,55%{opacity:0;transform:scaleY(.2)}64%{opacity:.25;transform:scaleY(1)}67.5%{opacity:.25;transform:scaleY(1)}70%,77.5%{opacity:.35;transform:scaleY(1.25)}84%{opacity:.25;transform:scaleY(.62)}86%,88%{opacity:.25;transform:scaleY(.68)}96%,100%{opacity:0;transform:scaleY(.68)}}
+@keyframes am{0%,67%{opacity:0;transform:scale(2)}68.5%{opacity:1;transform:scale(.8)}70%,77.5%{opacity:1;transform:scale(1)}80%,100%{opacity:0;transform:scale(1)}}
+@keyframes hr{0%,67%{stroke:#3EF0B0;fill:#3EF0B0;transform:scale(1)}67.5%{transform:scale(1.3)}68.5%{stroke:#FF2D3D;fill:#FF2D3D;transform:scale(.9)}70%,77.5%{stroke:#FF2D3D;fill:#FF2D3D;transform:scale(1)}80%,100%{stroke:#3EF0B0;fill:#3EF0B0}}
+@keyframes tfr{0%,67.8%,69%,71%,100%{border-color:#343C44}68%,70%{border-color:#FF2D3D}}
+@keyframes t0{0%,7%{opacity:1}7.5%,89.5%{opacity:0}90%,100%{opacity:1}}@keyframes t1{0%,7%{opacity:0}7.5%,29.5%{opacity:1}30%,100%{opacity:0}}@keyframes t2{0%,29.5%{opacity:0}30%,49.5%{opacity:1}50%,100%{opacity:0}}
+@keyframes t3{0%,49.5%{opacity:0}50%,67%{opacity:1}67.5%,100%{opacity:0}}@keyframes t4{0%,67%{opacity:0}67.5%,77%{opacity:1}77.5%,100%{opacity:0}}@keyframes t5{0%,77%{opacity:0}77.5%,89.5%{opacity:1}90%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.bl,.tr1,.tr2,.tw,.tbr,.tpk,.tmd,.am,.tfr{animation:none}.tg1{opacity:0}}
+</style>
+</head>
+<body>
+<div class="grid" style="min-height: 100vh; font-family: 'JetBrains Mono','IBM Plex Mono',ui-monospace,monospace; color: #E1E8EE; font-size: 14px; line-height: 1.6">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; box-sizing: border-box">
+
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0; border-bottom: 1px solid #343C44">
+<div style="display: flex; align-items: center; gap: 12px">
+<svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="#3EF0B0" stroke-width="1.5"><path d="M1 15h6l3-8 5 14 4-10 2 4h6"></path></svg>
+<div><div style="font-weight: 700; letter-spacing: 0.18em">TOURISM·PULSE</div><div style="font-size: 11px; color: #78848E; letter-spacing: 0.12em">TOURISM-PRESSURE OBSERVATORY</div></div>
+</div>
+<nav style="display: flex; flex-wrap: wrap; gap: 24px; font-size: 12px; letter-spacing: 0.14em">
+<a href="#tp-how" style="text-decoration: none; color: #E1E8EE">HOW IT WORKS</a>
+<a href="#tp-board" style="text-decoration: none; color: #E1E8EE">PRESSURE BOARD</a>
+<a href="#tp-api" style="text-decoration: none; color: #E1E8EE">API</a>
+<a href="#tp-access" style="text-decoration: none; padding: 10px 16px; border: 1px solid #3EF0B0; color: #3EF0B0">REQUEST A PILOT</a>
+</nav>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center; padding: 72px 0 56px">
+<div style="flex: 1 1 460px; min-width: 0">
+<div style="display: flex; align-items: center; gap: 10px; font-size: 12px; letter-spacing: 0.16em; color: #78848E"><span class="bl" style="width: 8px; height: 8px; background: #3EF0B0; border-radius: 50%; display: inline-block"></span>CRETE · HUNGARY · LAST REFRESH [DATE]</div>
+<h1 style="margin: 20px 0 0; font-size: 54px; line-height: 1.05; font-weight: 700">Tourism pressure, measured. The season ahead, with intervals.</h1>
+<p style="margin: 24px 0 0; max-width: 520px; color: #A9B4BD; font-size: 16px">A deterministic pressure score for each destination, built from official statistics and public signals, plus a 12-month seasonal outlook with intervals. Every number shows its confidence, freshness and source.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; margin-top: 36px">
+<a href="#tp-access" style="text-decoration: none; padding: 16px 24px; background: #3EF0B0; color: #05070A; font-weight: 700; letter-spacing: 0.12em; box-shadow: 0 0 24px rgba(62,240,176,0.3)">VIEW THE SCOREBOARD</a>
+<a href="#tp-api" style="text-decoration: none; padding: 16px 24px; border: 1px solid #343C44; color: #E1E8EE; letter-spacing: 0.12em">READ THE METHOD</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 32px; margin-top: 44px; font-size: 12px; color: #78848E; letter-spacing: 0.1em">
+<div><div style="color: #E1E8EE; font-size: 22px">2</div>LAUNCH DESTINATIONS</div>
+<div><div style="color: #E1E8EE; font-size: 22px">12 MO</div>SEASONAL OUTLOOK</div>
+<div><div style="color: #E1E8EE; font-size: 22px">~20</div>SOURCE ADAPTERS</div>
+</div>
+</div>
+
+<div class="tfr" style="flex: 1 1 460px; min-width: 0; position: relative; border: 1px solid #343C44; padding: 24px; box-sizing: border-box; background: rgba(5,7,10,0.7)">
+<div style="position: absolute; top: -1px; left: -1px; width: 20px; height: 20px; border-top: 2px solid #3EF0B0; border-left: 2px solid #3EF0B0"></div>
+<div style="position: absolute; top: -1px; right: -1px; width: 20px; height: 20px; border-top: 2px solid #3EF0B0; border-right: 2px solid #3EF0B0"></div>
+<div style="position: absolute; bottom: -1px; left: -1px; width: 20px; height: 20px; border-bottom: 2px solid #3EF0B0; border-left: 2px solid #3EF0B0"></div>
+<div style="position: absolute; bottom: -1px; right: -1px; width: 20px; height: 20px; border-bottom: 2px solid #3EF0B0; border-right: 2px solid #3EF0B0"></div>
+<div style="display: flex; justify-content: space-between; font-size: 11px; color: #78848E; letter-spacing: 0.12em"><span>PULSE CYCLE · LIVE PREVIEW</span><span>LOOP 40,0 S</span></div>
+<svg viewBox="0 0 400 360" role="img" aria-label="Looping preview: eight data sources feed the pulse engine, one source fails its contract test, the outlook interval widens, then the source is restored and the interval narrows" style="width: 100%; height: auto; display: block; margin: 6px 0">
+<circle cx="200" cy="180" r="150" fill="none" stroke="#343C44" stroke-dasharray="1 4"></circle>
+<g stroke="#3EF0B0" stroke-width="1" fill="none"><line class="tln" x1="200" y1="30" x2="200" y2="180"></line><line class="tln" style="animation-delay: 0.08s" x1="306" y1="74" x2="200" y2="180"></line><line class="tln" style="animation-delay: 0.16s" x1="350" y1="180" x2="200" y2="180"></line><line class="tln" style="animation-delay: 0.24s" x1="306" y1="286" x2="200" y2="180"></line><line class="tln" style="animation-delay: 0.32s" x1="200" y1="330" x2="200" y2="180"></line><line class="tln" style="animation-delay: 0.4s" x1="94" y1="286" x2="200" y2="180"></line><line class="tln" style="animation-delay: 0.48s" x1="50" y1="180" x2="200" y2="180"></line><line class="tln" style="animation-delay: 0.56s" x1="94" y1="74" x2="200" y2="180"></line></g>
+<g class="tg1" fill="#3EF0B0"><circle class="tpk" style="--dx: 0px; --dy: 150px" cx="200" cy="30" r="2.5"></circle><circle class="tpk" style="--dx: -106px; --dy: 106px; animation-delay: -0.25s" cx="306" cy="74" r="2.5"></circle><circle class="tpk" style="--dx: -150px; --dy: 0px; animation-delay: -0.5s" cx="350" cy="180" r="2.5"></circle><circle class="tpk" style="--dx: -106px; --dy: -106px; animation-delay: -0.75s" cx="306" cy="286" r="2.5"></circle><circle class="tpk" style="--dx: 0px; --dy: -150px; animation-delay: -1s" cx="200" cy="330" r="2.5"></circle><circle class="tpk" style="--dx: 106px; --dy: -106px; animation-delay: -1.25s" cx="94" cy="286" r="2.5"></circle><circle class="tpk" style="--dx: 150px; --dy: 0px; animation-delay: -1.5s" cx="50" cy="180" r="2.5"></circle><circle class="tpk" style="--dx: 106px; --dy: 106px; animation-delay: -1.75s" cx="94" cy="74" r="2.5"></circle></g>
+<g class="c tr1"><circle cx="200" cy="180" r="74" fill="none" stroke="#3EF0B0" stroke-width="1" stroke-dasharray="2 6" opacity="0.6"></circle><circle cx="274" cy="180" r="3" fill="#3EF0B0"></circle></g>
+<g class="c tr2"><ellipse cx="200" cy="180" rx="60" ry="30" fill="none" stroke="#3EF0B0" stroke-width="1" opacity="0.7" transform="rotate(20 200 180)"></ellipse></g>
+<g class="c tmd"><g class="c tbr"><circle cx="200" cy="180" r="40" fill="rgba(62,240,176,0.1)"></circle><g class="c tw" fill="none" stroke="#3EF0B0" stroke-width="1"><path d="M200 156l21 12v24l-21 12-21-12v-24z"></path><path d="M200 156v48M179 168l42 24M221 168l-42 24"></path></g></g></g>
+<g fill="#3EF0B0" font-family="ui-monospace,monospace" font-size="10"><rect class="fb" x="196" y="26" width="8" height="8"></rect><text x="210" y="34">EUROSTAT</text><rect x="302" y="70" width="8" height="8"></rect><text x="316" y="78">FLIGHTS</text><rect x="346" y="176" width="8" height="8"></rect><text x="318" y="200">WEATHER</text><rect x="302" y="282" width="8" height="8"></rect><text x="316" y="290">EC SURVEY</text><rect x="196" y="326" width="8" height="8"></rect><text x="210" y="334">WIKIPEDIA</text><rect x="90" y="282" width="8" height="8"></rect><text x="40" y="304">GDELT</text><rect class="fb hr" x="46" y="176" width="8" height="8" stroke="#3EF0B0"></rect><text x="40" y="200" fill="#78848E">KSH</text><rect x="90" y="70" width="8" height="8"></rect><text x="20" y="64">YOUTUBE · CTX</text></g>
+</svg>
+<svg viewBox="0 0 400 110" role="img" aria-label="Outlook chart: actual nights draw in, then the seasonal outlook with an interval that widens while a source is stale and narrows once it is restored" style="width: 100%; height: auto; display: block; border-top: 1px solid #343C44; padding-top: 6px">
+<path d="M10 100H390M250 8V100" stroke="#343C44" fill="none" stroke-dasharray="2 4"></path>
+<path class="fb band" d="M250 30 C280 25 300 60 330 58 S370 14 390 12 L390 52 C370 52 350 98 330 98 S280 42 250 30Z" fill="#3EF0B0"></path>
+<path class="act" pathLength="100" d="M10 80 C40 70 60 30 90 35 S140 85 170 80 S220 25 250 30" fill="none" stroke="#E1E8EE" stroke-width="1.5"></path>
+<path class="fc" pathLength="100" d="M250 30 C280 34 300 80 330 78 S370 30 390 32" fill="none" stroke="#3EF0B0" stroke-width="1.5" stroke-dasharray="3 3"></path>
+<circle class="fb am" cx="300" cy="62" r="5" fill="none" stroke="#FF2D3D" stroke-width="1.5"></circle>
+<g font-family="ui-monospace,monospace" font-size="9" fill="#78848E"><text x="10" y="12">ACTUAL NIGHTS</text><text x="256" y="12">OUTLOOK · INTERVAL</text></g>
+</svg>
+<div style="position: relative; height: 22px; margin-top: 10px; font-size: 12px; letter-spacing: 0.16em">
+<div class="t0" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; color: #3EF0B0"><span class="bl" style="width: 7px; height: 7px; background: #3EF0B0; border-radius: 50%"></span>IDLE</div>
+<div class="t1" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; color: #3EF0B0; opacity: 0"><span class="bl" style="width: 7px; height: 7px; background: #3EF0B0; border-radius: 50%"></span>INGEST · SOURCES</div>
+<div class="t2" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; color: #3EF0B0; opacity: 0"><span class="bl" style="width: 7px; height: 7px; background: #3EF0B0; border-radius: 50%"></span>PULSE ENGINE · DETERMINISTIC</div>
+<div class="t3" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; color: #3EF0B0; opacity: 0"><span class="bl" style="width: 7px; height: 7px; background: #3EF0B0; border-radius: 50%"></span>OUTLOOK · INTERVALS</div>
+<div class="t4" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; color: #FF2D3D; opacity: 0"><span class="bl" style="width: 7px; height: 7px; background: #FF2D3D; border-radius: 50%"></span>SOURCE ALERT · KSH FORMAT</div>
+<div class="t5" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; color: #F5C542; opacity: 0"><span style="width: 7px; height: 7px; background: #F5C542; border-radius: 50%"></span>CONTRACT TEST OK · LINEAGE OK</div>
+</div>
+<div style="margin-top: 10px; height: 2px; background: #11161B"><div class="tph" style="height: 2px; background: #78848E"></div></div>
+</div>
+</section>
+
+<section id="tp-how" style="padding: 48px 0; border-top: 1px solid #343C44">
+<div style="font-size: 12px; letter-spacing: 0.16em; color: #78848E">02 · HOW IT WORKS</div>
+<h2 style="margin: 12px 0 32px; font-size: 32px; font-weight: 700">One cycle, fully traceable.</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+<div style="border: 1px solid #343C44; padding: 24px"><div style="color: #3EF0B0; font-size: 12px; letter-spacing: 0.14em">01 · INGEST</div><h3 style="margin: 12px 0 8px; font-size: 18px">Public sources in</h3><p style="margin: 0; color: #A9B4BD">Eurostat, KSH, flights, weather and more through official APIs. Every record stores its source and fetch time.</p></div>
+<div style="border: 1px solid #343C44; padding: 24px"><div style="color: #3EF0B0; font-size: 12px; letter-spacing: 0.14em">02 · SCORE</div><h3 style="margin: 12px 0 8px; font-size: 18px">Deterministic pressure</h3><p style="margin: 0; color: #A9B4BD">No ML or LLM in the score. Each value carries confidence, freshness and lineage, so you can check where it came from.</p></div>
+<div style="border: 1px solid #FF2D3D; padding: 24px"><div style="color: #FF2D3D; font-size: 12px; letter-spacing: 0.14em">03 · ALERT</div><h3 style="margin: 12px 0 8px; font-size: 18px">Sources watched</h3><p style="margin: 0; color: #A9B4BD">Each adapter has a contract test. When a source changes format, it is flagged and its confidence drops until fixed.</p></div>
+<div id="tp-api" style="border: 1px solid #343C44; padding: 24px"><div style="color: #3EF0B0; font-size: 12px; letter-spacing: 0.14em">04 · RECORD</div><h3 style="margin: 12px 0 8px; font-size: 18px">Append-only outlook</h3><p style="margin: 0; color: #A9B4BD">Seasonal outlooks are published append-only with a SHA-256 hash and timestamp. Never revised after the fact.</p></div>
+</div>
+</section>
+
+<section id="tp-board" style="padding: 48px 0; border-top: 1px solid #343C44">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: baseline"><div style="font-size: 12px; letter-spacing: 0.16em">PRESSURE BOARD · [MONTH YEAR]</div><div style="font-size: 12px; color: #78848E">Sample layout · values are placeholders</div></div>
+<div style="overflow-x: auto; margin-top: 16px; border: 1px solid #343C44">
+<table style="width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px">
+<thead><tr style="color: #78848E; text-align: left"><th style="padding: 12px 16px; font-weight: 400">DESTINATION</th><th style="padding: 12px 16px; font-weight: 400">PRESSURE</th><th style="padding: 12px 16px; font-weight: 400">CONFIDENCE</th><th style="padding: 12px 16px; font-weight: 400">FRESHNESS</th><th style="padding: 12px 16px; font-weight: 400">STATE</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #343C44"><td style="padding: 12px 16px">Crete · Heraklion</td><td style="padding: 12px 16px">[SCORE]</td><td style="padding: 12px 16px">[CONF]</td><td style="padding: 12px 16px">[AGE]</td><td style="padding: 12px 16px; color: #3EF0B0">[STATE]</td></tr>
+<tr style="border-top: 1px solid #343C44"><td style="padding: 12px 16px">Crete · Chania</td><td style="padding: 12px 16px">[SCORE]</td><td style="padding: 12px 16px">[CONF]</td><td style="padding: 12px 16px">[AGE]</td><td style="padding: 12px 16px; color: #3EF0B0">[STATE]</td></tr>
+<tr style="border-top: 1px solid #343C44"><td style="padding: 12px 16px">Hungary · Budapest</td><td style="padding: 12px 16px">[SCORE]</td><td style="padding: 12px 16px">[CONF]</td><td style="padding: 12px 16px">[AGE]</td><td style="padding: 12px 16px; color: #3EF0B0">[STATE]</td></tr>
+<tr style="border-top: 1px solid #343C44"><td style="padding: 12px 16px">Hungary · Lake Balaton</td><td style="padding: 12px 16px">[SCORE]</td><td style="padding: 12px 16px">[CONF]</td><td style="padding: 12px 16px">[AGE]</td><td style="padding: 12px 16px; color: #FF2D3D">SOURCE STALE</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="tp-access" style="padding: 64px 0; border-top: 1px solid #343C44; text-align: center">
+<div style="font-size: 12px; letter-spacing: 0.16em; color: #78848E">03 · ACCESS</div>
+<h2 style="margin: 12px 0 8px; font-size: 36px; font-weight: 700">Pilot the observatory for your destination.</h2>
+<p style="margin: 0 auto 28px; max-width: 520px; color: #A9B4BD">We are onboarding a small number of pilot partners in Crete and Hungary.</p>
+<form style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; max-width: 560px; margin: 0 auto">
+<label for="tp-email" style="position: absolute; left: -9999px">Email</label>
+<input id="tp-email" type="email" placeholder="you@organisation.eu" style="flex: 1 1 280px; min-height: 48px; padding: 0 16px; background: #05070A; border: 1px solid #343C44; color: #E1E8EE; font-family: inherit; font-size: 14px">
+<button type="button" style="min-height: 48px; padding: 0 24px; background: #3EF0B0; color: #05070A; border: 0; font-family: inherit; font-weight: 700; letter-spacing: 0.12em; cursor: pointer">REQUEST A PILOT</button>
+</form>
+<div style="margin-top: 12px; font-size: 12px; color: #78848E">[PILOT TERMS]</div>
+</section>
+
+<footer style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding: 20px 0 28px; border-top: 1px solid #343C44; font-size: 11px; color: #78848E; letter-spacing: 0.14em">
+<span>LAST REFRESH [DATE] · SOURCES [N]/[N] · ENGINE [VERSION] · LINEAGE ON</span>
+<span>TOURISM·PULSE · BUDAPEST</span>
+</footer>
+
+</div>
+</div>
+</body>
+</html>
