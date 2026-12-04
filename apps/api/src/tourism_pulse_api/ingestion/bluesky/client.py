@@ -2,6 +2,7 @@
 
 import json
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -36,12 +37,30 @@ def search_url(*, query: str, since: str, until: str, cursor: str | None) -> str
     return f"{SEARCH_URL}?{urllib.parse.urlencode(params)}"
 
 
+# Bluesky's search sits behind the PDS proxy, which answers 502/503/504
+# when the search service is slow, and 429 when we go too fast. Both pass.
+RETRY_STATUSES = {429, 500, 502, 503, 504}
+ATTEMPTS = 5
+
+
 def search_page(*, token: str, query: str, since: str, until: str, cursor: str | None) -> str:
     request = urllib.request.Request(
         search_url(query=query, since=since, until=until, cursor=cursor),
         headers={"Authorization": f"Bearer {token}", "User-Agent": USER_AGENT},
     )
-    with urllib.request.urlopen(request, timeout=30) as response:  # noqa: S310
-        text = response.read().decode("utf-8")
+    for attempt in range(ATTEMPTS):
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:  # noqa: S310
+                text = response.read().decode("utf-8")
+            break
+        except urllib.error.HTTPError as exc:
+            if exc.code not in RETRY_STATUSES or attempt == ATTEMPTS - 1:
+                raise
+            retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
+            time.sleep(min(120, int(retry_after) if retry_after.isdigit() else 5 * 2**attempt))
+        except TimeoutError:
+            if attempt == ATTEMPTS - 1:
+                raise
+            time.sleep(5 * 2**attempt)
     time.sleep(0.5)
     return text
