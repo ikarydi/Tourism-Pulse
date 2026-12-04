@@ -1,4 +1,5 @@
-"""Load monthly Wikipedia pageviews for countries and curated places.
+"""Load monthly Wikipedia pageviews for every place: countries, curated
+destinations, NUTS regions and areas, and cities.
 
 python -m tourism_pulse_api.ingestion.wikipedia_monthly
 python -m tourism_pulse_api.ingestion.wikipedia_monthly --dry-run
@@ -12,7 +13,12 @@ on which source markets are looking. Curated towns and sights inside a
 destination (DESTINATION_SUB_ARTICLES, e.g. Chania or Knossos for Crete) go
 to signal_breakdowns too, under dimension "article", and leave the total as is.
 
-About 2,000 articles are fetched per run. Each answer is cached on disk for the
+Cities, regions and areas are matched by name and kept only when the
+English article's coordinates lie near the place (30 km for a city, 80 for
+an area, 200 for a region); the rest are listed as skipped. With every
+place type the first run of a month fetches tens of thousands of articles
+and takes hours; `--place-types country,destination` keeps it to the
+original set of about 2,000. Each answer is cached on disk for the
 run month, so an interrupted run resumes where it stopped and the weekly
 scheduled runs only fetch again once a new month has closed.
 """
@@ -21,6 +27,7 @@ import argparse
 import hashlib
 import itertools
 import json
+import math
 import shutil
 import sys
 import time
@@ -46,6 +53,7 @@ from tourism_pulse_api.ingestion.wikipedia_monthly.articles import (
     USER_AGENT,
     Article,
     resolve_titles,
+    resolve_titles_with_coordinates,
 )
 
 SOURCE_NAME = "wikipedia"
@@ -124,6 +132,7 @@ def _articles_for(
     editions: dict[int, list[Article]] = {}
     unresolved: list[str] = []
     to_resolve: dict[int, str] = {}
+    located: dict[int, str] = {}
     for place in places:
         if place.name in KSH_AREA_ARTICLES:
             ksh = [
@@ -135,10 +144,22 @@ def _articles_for(
             editions[place.id] = ksh
         elif place.place_type == "destination":
             to_resolve[place.id] = DESTINATION_TITLES.get(place.name, place.name)
-        else:
+        elif place.place_type == "country":
             to_resolve[place.id] = place.name
+        else:
+            located[place.id] = place.name
     resolved = resolve_titles(sorted(set(to_resolve.values())))
     by_id = {place.id: place for place in places}
+    # Cities, regions and areas: names like "Centre" or "Georgia" can land on
+    # the wrong article, so the article must sit near the place.
+    if located:
+        found, coordinates = resolve_titles_with_coordinates(sorted(set(located.values())))
+        for place_id, name in located.items():
+            if _near(by_id[place_id], coordinates.get(name)):
+                to_resolve[place_id] = name
+                resolved[name] = found.get(name)
+            else:
+                unresolved.append(by_id[place_id].name)
     for place_id, name in to_resolve.items():
         titles = resolved.get(name)
         if titles is None:
@@ -155,6 +176,28 @@ def _articles_for(
             Article(language, titles[language]) for language in languages if language in titles
         ]
     return totals, editions, unresolved
+
+
+# How far an article's coordinates may sit from the place: a city's article
+# points at its centre, a region's at somewhere inside it.
+MAX_ARTICLE_KM = {"city": 30.0, "area": 80.0, "region": 200.0}
+PLACE_TYPES = ("country", "destination", "region", "area", "city")
+
+
+def _km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    dp, dl = p2 - p1, math.radians(lon2 - lon1)
+    a = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+    return 2 * 6371.0 * math.asin(math.sqrt(a))
+
+
+def _near(place: Place, point: tuple[float, float] | None) -> bool:
+    """True when the article's coordinates are within reach of the place.
+    A place or article without coordinates is not trusted."""
+    if point is None or place.latitude is None or place.longitude is None:
+        return False
+    limit = MAX_ARTICLE_KM.get(place.place_type, 30.0)
+    return _km(place.latitude, place.longitude, *point) <= limit
 
 
 def _sub_articles_for(places: list[Place]) -> dict[int, dict[str, list[Article]]]:
@@ -210,6 +253,11 @@ def run(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m tourism_pulse_api.ingestion.wikipedia_monthly")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--cache-dir", type=Path, default=DEFAULT_CACHE_DIR)
+    parser.add_argument(
+        "--place-types",
+        default=",".join(PLACE_TYPES),
+        help="Comma-separated place types to load (default: all of %(default)s).",
+    )
     args = parser.parse_args(argv)
 
     today = date.today()
@@ -218,7 +266,8 @@ def run(argv: list[str] | None = None) -> int:
 
     db = SessionLocal()
     try:
-        places = db.query(Place).filter(Place.place_type.in_(["country", "destination"])).all()
+        place_types = [t.strip() for t in args.place_types.split(",") if t.strip()]
+        places = db.query(Place).filter(Place.place_type.in_(place_types)).all()
         totals, editions, unresolved = _articles_for(places)
         sub_articles = _sub_articles_for(places)
         # End the read transaction before the long fetch: an open one holds

@@ -106,7 +106,16 @@ def resolve_titles(names: list[str]) -> dict[str, dict[str, str] | None]:
     """name -> {language: title} for the English article (after redirects)
     and every language edition it links to; None when the name is missing
     or a disambiguation page."""
+    return resolve_titles_with_coordinates(names)[0]
+
+
+def resolve_titles_with_coordinates(
+    names: list[str],
+) -> tuple[dict[str, dict[str, str] | None], dict[str, tuple[float, float]]]:
+    """resolve_titles, plus the English article's primary coordinates
+    (name -> (lat, lon)) where the article has them."""
     out: dict[str, dict[str, str] | None] = {}
+    coordinates: dict[str, tuple[float, float]] = {}
     for start in range(0, len(names), 20):
         batch = names[start : start + 20]
         pages, normalized, redirects = {}, {}, {}
@@ -115,7 +124,7 @@ def resolve_titles(names: list[str]) -> dict[str, dict[str, str] | None]:
             "format": "json",
             "formatversion": 2,
             "redirects": 1,
-            "prop": "pageprops|langlinks",
+            "prop": "pageprops|langlinks|coordinates",
             "lllimit": "max",
             "titles": "|".join(batch),
         }
@@ -128,6 +137,8 @@ def resolve_titles(names: list[str]) -> dict[str, dict[str, str] | None]:
             for page in result.get("pages", []):
                 known = pages.setdefault(page["title"], {**page, "langlinks": []})
                 known["langlinks"].extend(page.get("langlinks") or [])
+                if page.get("coordinates"):
+                    known["coordinates"] = page["coordinates"]
             if "continue" not in body:
                 break
             params.update(body["continue"])
@@ -140,4 +151,7 @@ def resolve_titles(names: list[str]) -> dict[str, dict[str, str] | None]:
                 continue
             titles = {link["lang"]: link["title"] for link in page.get("langlinks", [])}
             out[name] = {"en": title, **titles}
-    return out
+            if page.get("coordinates"):
+                point = page["coordinates"][0]
+                coordinates[name] = (float(point["lat"]), float(point["lon"]))
+    return out, coordinates
