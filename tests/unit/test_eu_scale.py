@@ -557,3 +557,39 @@ def test_wikipedia_sub_articles_split_a_destination_without_touching_its_total()
         "Chania": [("en", "Chania"), ("de", "Chania")],
         "Knossos": [("en", "Knossos")],
     }
+
+
+def test_wikipedia_cities_and_regions_need_an_article_near_the_place() -> None:
+    places = [
+        Place(id=1, name="Chania", place_type="city", latitude=35.51, longitude=24.02),
+        Place(id=2, name="Georgia", place_type="area", latitude=41.0, longitude=24.0),
+        Place(id=3, name="Kriti", place_type="region", latitude=35.2, longitude=24.9),
+        Place(id=4, name="Nowhere Town", place_type="city", latitude=40.0, longitude=20.0),
+    ]
+    found = {
+        "Chania": {"en": "Chania", "de": "Chania"},
+        "Georgia": {"en": "Georgia (country)", "de": "Georgien"},
+        "Kriti": {"en": "Crete", "de": "Kreta", "el": "Κρήτη"},
+        "Nowhere Town": None,
+    }
+    coordinates = {
+        "Chania": (35.5167, 24.0167),
+        "Georgia": (42.0, 43.5),  # the Caucasus, not a Greek area
+        "Kriti": (35.21, 24.91),
+    }
+    with (
+        patch(
+            "tourism_pulse_api.ingestion.wikipedia_monthly.__main__.resolve_titles",
+            return_value={},
+        ),
+        patch(
+            "tourism_pulse_api.ingestion.wikipedia_monthly.__main__.resolve_titles_with_coordinates",
+            return_value=(found, coordinates),
+        ),
+    ):
+        totals, editions, unresolved = _articles_for(places)
+
+    assert [(a.language, a.title) for a in totals[1]] == [("en", "Chania"), ("de", "Chania")]
+    assert [(a.language, a.title) for a in totals[3]] == [("en", "Crete"), ("de", "Kreta")]
+    assert 2 not in totals and 4 not in totals
+    assert sorted(unresolved) == ["Georgia", "Nowhere Town"]
