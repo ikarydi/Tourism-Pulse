@@ -48,8 +48,9 @@ function trendArrow(pulse: Pulse | null | undefined): string {
 // scaled down for country-level points so they don't dominate the city
 // markers they sit alongside.
 function markerRadius(pulse: Pulse | null | undefined, isCountry: boolean): number {
-  const base = isCountry ? 3.5 : 6
-  const boost = isCountry ? 5 : 9
+  // Kept small: the regions underneath carry the Pressure Index.
+  const base = isCountry ? 2.5 : 3.5
+  const boost = isCountry ? 3 : 5
   if (!pulse) return base
   return base + (Math.max(0, Math.min(100, pulse.pulse)) / 100) * boost
 }
