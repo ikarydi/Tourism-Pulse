@@ -6,10 +6,11 @@ import type { Economy, Flights, Prices } from '../types/economy'
 import { PlotFigure } from './charts/PlotFigure'
 import './AttentionPanel.css'
 import './InboundEconomyPanel.css'
+import { THEME } from '../lib/theme'
 
-const RISE = '#5fd3e8'
-const FALL = '#e8836a'
-const MUTED = '#8ea0b3'
+const RISE = THEME.primary
+const FALL = THEME.fall
+const MUTED = THEME.text
 const PLOT_STYLE = { background: 'transparent', color: MUTED, fontSize: '11px', overflow: 'visible' }
 
 /** Percent values from the API (4.5) to the shared fraction helpers. */
@@ -50,8 +51,8 @@ function FlightsChart({ flights }: { flights: Flights }) {
             Plot.pointerX({
               x: 'date',
               y: 'value',
-              fill: '#101e2e',
-              stroke: 'rgba(163, 196, 224, 0.3)',
+              fill: THEME.tip.fill,
+              stroke: THEME.tip.stroke,
               title: (row: { date: Date; value: number }) =>
                 `${row.date.toLocaleDateString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' })}\n${signedPercent(row.value / 100, 1)} flights vs a year earlier`,
             }),
@@ -90,8 +91,8 @@ function PricesChart({ prices }: { prices: Prices }) {
             Plot.pointerX({
               x: 'date',
               y: 'value',
-              fill: '#101e2e',
-              stroke: 'rgba(163, 196, 224, 0.3)',
+              fill: THEME.tip.fill,
+              stroke: THEME.tip.stroke,
               title: (row: { date: Date; value: number; series: string }) =>
                 `${row.series}, ${row.date.toLocaleDateString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' })}\n${signedPercent(row.value / 100, 1)} vs a year earlier`,
             }),

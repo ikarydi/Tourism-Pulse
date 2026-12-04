@@ -16,8 +16,8 @@ export const REGION_MEASURES: { key: RegionMeasure; label: string }[] = [
   { key: 'str_share', label: 'Short-term rental share' },
 ]
 
-// Sequential, low -> high percentile; readable under the white markers.
-export const REGION_RAMP = ['#1d3b53', '#2d6478', '#4b9384', '#c9b35a', '#e3834f', '#df4f60']
+// Sequential, low -> high percentile: sage, ochre, terracotta (the pressure ramp).
+export const REGION_RAMP = ['#dbe7e1', '#a9cbb8', '#e9cf8f', '#d99a4e', '#c8653f', '#a8352a']
 
 const shapes = new Map<number, Promise<FeatureCollection | null>>()
 

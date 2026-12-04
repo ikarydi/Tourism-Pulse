@@ -5,6 +5,7 @@ import { GeoJSON, Pane } from 'react-leaflet'
 import { formatIndicatorValue, ordinal } from '../../lib/observatory'
 import type { ObservatoryRanking } from '../../types/observatory'
 import { loadShapes, REGION_RAMP, type RegionMeasure } from './regionShapes'
+import { THEME } from '../../lib/theme'
 
 type Reading = { percentile: number; label: string; detail: string }
 
@@ -63,11 +64,11 @@ export function RegionLayer({
     return {
       className: 'region-shape',
       weight: 0.5,
-      color: 'rgba(163, 196, 224, 0.35)',
+      color: THEME.border,
       fillOpacity: reading ? 0.72 : 0.08,
       fillColor: reading
         ? REGION_RAMP[Math.min(REGION_RAMP.length - 1, Math.floor((reading.percentile / 100) * REGION_RAMP.length))]
-        : '#13212f',
+        : THEME.mapNoData,
     }
   }
 

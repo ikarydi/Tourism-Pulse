@@ -37,7 +37,7 @@
 .ask-bar .button.primary {
   background: var(--ai-accent);
   border-color: var(--ai-accent);
-  color: #150f2e;
+  color: var(--on-accent);
 }
 
 .ask-note {

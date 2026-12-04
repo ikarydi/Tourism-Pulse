@@ -7,6 +7,7 @@ import { LandBasemap } from '../../features/map/LandBasemap'
 import { loadShapes, REGION_RAMP } from '../../features/map/regionShapes'
 import { formatValue } from '../../lib/chart'
 import type { Metric, PlaceRef } from '../../types/explore'
+import { THEME } from '../../lib/theme'
 
 type Point = { place: PlaceRef; value: number }
 
@@ -50,11 +51,11 @@ function ShapeLayer({
           const rank = rankOf.get(feature?.properties?.place_id ?? -1)
           return {
             weight: 0.4,
-            color: 'rgba(163, 196, 224, 0.3)',
+            color: THEME.border,
             fillOpacity: rank === undefined ? 0.05 : 0.75,
             fillColor:
               rank === undefined
-                ? '#13212f'
+                ? THEME.mapNoData
                 : REGION_RAMP[Math.min(REGION_RAMP.length - 1, Math.floor(rank * REGION_RAMP.length))],
           }
         }}
@@ -128,7 +129,7 @@ export function MapChart({
               center={[place.latitude as number, place.longitude as number]}
               radius={4 + 10 * rank}
               pathOptions={{
-                color: 'rgba(238, 244, 249, .6)',
+                color: THEME.textStrong,
                 weight: 1,
                 fillColor: colorFor(rank),
                 fillOpacity: 0.85,

@@ -1,48 +1,85 @@
-/* Design tokens - the redesign's single source of truth for color,
-type, spacing and elevation. Dark analyst-console direction (kept
-deliberately - it suits "for tourism professionals" reading a live
-intelligence feed), but every token here is new/reconsidered for the
-6-dimension model and the richer content this app now surfaces. */
+/* Design tokens: the single source of truth for color, type, spacing and
+elevation.
+
+Direction (2026-12 redesign): a light, editorial "public record" look. The
+product is the Pressure Index, built from official statistics, and the site
+should read like a statistics office or a well-made data desk rather than a
+live trading console: warm paper background, ink text, one deep sea-blue
+accent, and a three-step pressure ramp (low / moderate / high) that is the
+only strong colour on the page.
+
+Context signals (social media, attention, rentals, the live Pulse) carry no
+weight in the index. They get their own muted violet "context" colour and a
+dashed outline, so they can never be mistaken for the score. */
 
 :root {
   /* --- surfaces --- */
-  --bg: #05090f;
-  --surface: #0c1622;
-  --surface-raised: #101e2e;
-  --surface-overlay: rgba(12, 22, 34, 0.92);
-  --border: rgba(163, 196, 224, 0.12);
-  --border-strong: rgba(163, 196, 224, 0.22);
+  --bg: #f5f3ee;
+  --surface: #ffffff;
+  --surface-raised: #faf8f4;
+  --surface-sunken: #efece5;
+  --surface-hover: #f1eee7;
+  --surface-overlay: rgba(255, 255, 255, 0.96);
+  --border: #e4dfd5;
+  --border-strong: #cfc8ba;
+  --backdrop: rgba(28, 33, 40, 0.42);
 
   /* --- text --- */
-  --text: #eef4f9;
-  --text-muted: #8ea0b3;
-  --text-faint: #5c6f82;
+  --text: #17212b;
+  --text-muted: #56626e;
+  --text-faint: #8a939c;
 
   /* --- brand / accent --- */
-  --accent: #5fd3e8;
-  --accent-strong: #8be7f5;
+  --accent: #0d5e7b;
+  --accent-strong: #0a4a61;
+  --accent-soft: #e3eef2;
+  --on-accent: #ffffff;
 
-  /* --- dimension colors (6, evenly spread around the hue wheel) --- */
-  --dim-demand: #f38a67;
-  --dim-events: #e8c26a;
-  --dim-environment: #7bcf9e;
-  --dim-capacity: #5fd3e8;
-  --dim-economic: #a794f2;
-  --dim-risk: #f0637f;
+  /* --- the Pressure Index ramp (the only loud colours on the page) --- */
+  --pressure-low: #3f7f62;
+  --pressure-moderate: #b9771c;
+  --pressure-high: #b23b2a;
+  --pressure-low-soft: #e5efe9;
+  --pressure-moderate-soft: #f6ead6;
+  --pressure-high-soft: #f6e1dc;
+
+  /* --- context-only signals (never part of the score) --- */
+  --context: #6a5a9c;
+  --context-soft: #efecf6;
+  --context-border: #c9c0e0;
+
+  /* --- dimension colors of the live Pulse (context) --- */
+  --dim-demand: #c4623f;
+  --dim-events: #a98118;
+  --dim-environment: #3f7f62;
+  --dim-capacity: #0d6f8f;
+  --dim-economic: #6a5a9c;
+  --dim-risk: #b23b55;
 
   /* --- semantic status --- */
-  --status-good: #7bcf9e;
-  --status-warn: #e8c26a;
-  --status-bad: #f0637f;
+  --status-good: var(--pressure-low);
+  --status-warn: var(--pressure-moderate);
+  --status-bad: var(--pressure-high);
 
-  /* --- AI narrative accent (distinct from the deterministic UI, per
-     responsible-AI labeling practice) --- */
-  --ai-accent: #a794f2;
-  --ai-accent-soft: rgba(167, 148, 242, 0.1);
+  /* --- AI narrative accent (kept distinct from the deterministic UI) --- */
+  --ai-accent: #6a5a9c;
+  --ai-accent-soft: #efecf6;
+
+  /* --- charts and maps --- */
+  --chart-text: #56626e;
+  --chart-grid: #e4dfd5;
+  --chart-primary: #0d5e7b;
+  --chart-secondary: #b9771c;
+  --chart-muted: #9aa3ab;
+  --map-sea: #e8eef1;
+  --map-land: #f7f5f0;
+  --map-border: #cfc8ba;
+  --map-nodata: #ece8e0;
 
   /* --- type --- */
-  --font-body: 'Inter', 'Helvetica Neue', sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', 'Helvetica Neue', sans-serif;
+  --font-display: 'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
 
   /* --- spacing scale --- */
   --space-1: 4px;
@@ -56,8 +93,8 @@ intelligence feed), but every token here is new/reconsidered for the
 
   /* --- radii / elevation --- */
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 16px;
-  --shadow-card: 0 20px 48px rgba(0, 0, 0, 0.28);
-  --shadow-overlay: 0 32px 64px rgba(0, 0, 0, 0.5);
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-card: 0 1px 2px rgba(23, 33, 43, 0.05), 0 4px 16px rgba(23, 33, 43, 0.04);
+  --shadow-overlay: 0 24px 64px rgba(23, 33, 43, 0.22);
 }

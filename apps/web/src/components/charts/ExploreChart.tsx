@@ -15,13 +15,14 @@ import type { ChartSpec, Metric, QueryResult } from '../../types/explore'
 import { MapChart } from './MapChart'
 import { PlotFigure } from './PlotFigure'
 import './ExploreChart.css'
+import { THEME } from '../../lib/theme'
 
-const TEXT = '#8ea0b3'
+const TEXT = THEME.text
 const LABEL_CHARS = 32
 
 // Category labels past the margin are shortened; tooltips keep the full name.
 const shortLabel = (label: string) => (label.length > LABEL_CHARS ? `${label.slice(0, LABEL_CHARS - 1)}…` : label)
-const TIP = { fill: '#101e2e', stroke: 'rgba(163, 196, 224, 0.3)' }
+const TIP = THEME.tip
 const STYLE = {
   background: 'transparent',
   color: TEXT,
@@ -175,7 +176,7 @@ function BarChart({
             x: 'value',
             y: 'place',
             sort: { y: '-x' },
-            fill: '#5fd3e8',
+            fill: THEME.primary,
             fillOpacity: 0.85,
             title: (d: { place: string; value: number }) => `${d.place}: ${formatValue(metric, d.value)}`,
           }),
@@ -187,7 +188,7 @@ function BarChart({
             textAnchor: 'start',
             fill: TEXT,
           }),
-          Plot.ruleX([0], { stroke: 'rgba(163, 196, 224, 0.3)' }),
+          Plot.ruleX([0], { stroke: THEME.border }),
         ],
       })
     },
@@ -253,9 +254,9 @@ function ScatterChart({ result, chart, height }: { result: QueryResult; chart: C
             x: 'x',
             y: 'y',
             r: sizeMetric ? 'size' : 5,
-            fill: '#5fd3e8',
+            fill: THEME.primary,
             fillOpacity: 0.8,
-            stroke: '#05090f',
+            stroke: THEME.surface,
           }),
           points.length <= 30
             ? Plot.text(points, { x: 'x', y: 'y', text: 'place', dy: -10, fill: TEXT, fontSize: 10 })

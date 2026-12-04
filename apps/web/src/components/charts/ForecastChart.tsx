@@ -3,12 +3,13 @@ import { useCallback } from 'react'
 import { compactNights, periodDate, periodLabel } from '../../lib/outlook'
 import type { PlaceForecast } from '../../types/forecast'
 import { PlotFigure } from './PlotFigure'
+import { THEME } from '../../lib/theme'
 
-const TEXT = '#8ea0b3'
-const ACTUAL = '#5fd3e8'
-const FORECAST = '#e8c26a'
-const LAST_YEAR = 'rgba(163, 196, 224, 0.55)'
-const TIP = { fill: '#101e2e', stroke: 'rgba(163, 196, 224, 0.3)' }
+const TEXT = THEME.text
+const ACTUAL = THEME.primary
+const FORECAST = THEME.secondary
+const LAST_YEAR = THEME.muted
+const TIP = THEME.tip
 
 /** Official nights, then the forecast with 80% and 95% ranges and last
  * year's figures for the same months. */
@@ -47,7 +48,7 @@ export function ForecastChart({ forecast, height = 300 }: { forecast: PlaceForec
           Plot.lineY(history, { x: 'date', y: 'value', stroke: ACTUAL, strokeWidth: 1.8, curve: 'monotone-x' }),
           Plot.lineY(band, { x: 'date', y: 'point', stroke: FORECAST, strokeWidth: 1.8, strokeDasharray: '5,3', curve: 'monotone-x' }),
           Plot.dot(points, { x: 'date', y: 'point', r: 2.2, fill: FORECAST }),
-          last ? Plot.ruleX([periodDate(last.period)], { stroke: 'rgba(163, 196, 224, 0.35)', strokeDasharray: '1,3' }) : null,
+          last ? Plot.ruleX([periodDate(last.period)], { stroke: THEME.border, strokeDasharray: '1,3' }) : null,
           Plot.tip(
             points,
             Plot.pointerX({

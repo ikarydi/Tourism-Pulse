@@ -12,6 +12,7 @@ import type { ObservatoryRanking } from '../../types/observatory'
 import { LandBasemap } from './LandBasemap'
 import { RegionLayer } from './RegionLayer'
 import { loadShapes, REGION_MEASURES, REGION_RAMP, type RegionMeasure } from './regionShapes'
+import { THEME } from '../../lib/theme'
 
 // Centered/zoomed to frame continental Europe at a glance.
 const EUROPE_CENTER: [number, number] = [52.5, 14]
@@ -25,15 +26,15 @@ function isLocated(place: Place): place is LocatedPlace {
   return typeof place.latitude === 'number' && typeof place.longitude === 'number'
 }
 
-// Colors follow the same trend semantics used everywhere else in the app
-// (status-good/status-bad/status-warn), so a user who has seen one
-// recognizes the other. CSS custom properties resolve fine when assigned
-// via Leaflet's inline path styles.
+// The dots show the live Pulse, which is context only, so their colours
+// stay clear of the pressure ramp (sage / ochre / terracotta) used by the
+// regions underneath. CSS custom properties resolve fine when assigned via
+// Leaflet's inline path styles.
 function trendColor(pulse: Pulse | null | undefined): string {
   if (!pulse) return 'var(--text-faint)'
-  if (pulse.trend.direction === 'up') return 'var(--status-good)'
-  if (pulse.trend.direction === 'down') return 'var(--status-bad)'
-  return 'var(--status-warn)'
+  if (pulse.trend.direction === 'up') return 'var(--accent)'
+  if (pulse.trend.direction === 'down') return 'var(--context)'
+  return 'var(--text-muted)'
 }
 
 function trendArrow(pulse: Pulse | null | undefined): string {
@@ -318,14 +319,15 @@ export function EuropeMap({
             )}
           </div>
           <div className="map-legend">
+            <strong className="map-legend-title">Dots: live Pulse trend (context, not in the index)</strong>
             <span>
-              <i style={{ background: 'var(--status-good)' }} /> Trending up
+              <i style={{ background: 'var(--accent)' }} /> Trending up
             </span>
             <span>
-              <i style={{ background: 'var(--status-bad)' }} /> Trending down
+              <i style={{ background: 'var(--context)' }} /> Trending down
             </span>
             <span>
-              <i style={{ background: 'var(--status-warn)' }} /> Stable
+              <i style={{ background: 'var(--text-muted)' }} /> Stable
             </span>
             <span>
               <i style={{ background: 'var(--text-faint)' }} /> No data yet
@@ -352,11 +354,10 @@ export function EuropeMap({
                   center={[place.latitude, place.longitude]}
                   radius={markerRadius(pulse, isCountry)}
                   pathOptions={{
-                    // A bright ring + trend-colored fill reads as a clean
-                    // dot regardless of what's underneath (dark land vs.
-                    // darker water), rather than a flat blob that can blend
-                    // into the basemap.
-                    color: place.id === selectedId ? 'var(--text)' : 'rgba(238, 244, 249, .55)',
+                    // A white ring + trend-coloured fill reads as a clean
+                    // dot over the pressure-coloured regions underneath.
+                    // Trend colours avoid the pressure ramp on purpose.
+                    color: place.id === selectedId ? 'var(--text)' : THEME.surface,
                     fillColor: trendColor(pulse),
                     fillOpacity: place.id === selectedId ? 0.95 : 0.8,
                     weight: place.id === selectedId ? 2.5 : 1.5,

@@ -84,7 +84,7 @@
 }
 
 .overview-row:hover td {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface-hover);
 }
 
 .overview-name strong {

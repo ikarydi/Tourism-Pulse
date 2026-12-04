@@ -5,6 +5,7 @@ import { getPlaceContent } from '../api/content'
 import { getPlaceAnomaly, getPlaceHistory, getPlacePulse, getPlaceTrend } from '../api/pulse'
 import { getPlaceSignals, type Signal } from '../api/signals'
 import { ContentFeed } from '../components/ContentFeed'
+import { ContextSection } from '../components/context/ContextNote'
 import { DemographicsCard } from '../components/DemographicsCard'
 import { EconomicCard } from '../components/EconomicCard'
 import { EvidencePanel } from '../components/EvidencePanel'
@@ -107,7 +108,8 @@ function CuratedDetail({ place, places, catalog, onOpenExplore, onSelectPlace, o
         const reason = pulseResult.reason
         const message = reason instanceof Error ? reason.message : 'Unable to load pulse data.'
         // "No signals" is an expected empty state (a place with nothing
-        // recorded yet), not a failure worth an error panel.
+        // recorded yet), not a failure worth an error panel. A real failure
+        // only affects the context section: the index still renders.
         if (!message.includes('No signals')) setError(message)
       }
 
@@ -143,27 +145,43 @@ function CuratedDetail({ place, places, catalog, onOpenExplore, onSelectPlace, o
     )
   }
 
-  if (error) {
-    return (
-      <div className="state-panel error">
-        <strong>Connection issue</strong>
-        <span>{error}</span>
+  // The page leads with the Pressure Index and the outlook. Everything after
+  // that is context: shown to help explain a season, never scored.
+  const officialBlocks = (
+    <>
+      <ObservatoryCard observatory={observatory} placeName={place.name} />
+      <ForecastCard placeId={place.id} onOpenOutlook={onOpenOutlook} />
+      <div className="detail-grid detail-grid-even">
+        <DemographicsCard demographics={demographics} visitorPressureSignal={visitorPressureSignal} />
+        <EconomicCard
+          turnoverSignal={turnoverSignal}
+          relatedArticles={pulse?.evidence?.economic?.related_articles ?? []}
+        />
       </div>
-    )
-  }
+      <InboundEconomyPanel placeId={place.id} />
+      <PlaceStatistics place={place} catalog={catalog} onOpenExplore={onOpenExplore} />
+      <PlaceContext place={place} places={places} onSelectPlace={onSelectPlace} />
+    </>
+  )
 
   if (!pulse) {
     return (
       <div className="detail-page">
-        <div className="state-panel">
-          <strong>No pulse data yet</strong>
-          <span>{place.name} does not have enough signals or events to calculate a pulse.</span>
-        </div>
-        <PlaceContext place={place} places={places} onSelectPlace={onSelectPlace} />
-        <ForecastCard placeId={place.id} onOpenOutlook={onOpenOutlook} />
-        <AttentionPanel placeId={place.id} compact />
-        <InboundEconomyPanel placeId={place.id} />
-        <PlaceStatistics place={place} catalog={catalog} onOpenExplore={onOpenExplore} />
+        {officialBlocks}
+        <ContextSection title={`Live signals around ${place.name}`}>
+          {error ? (
+            <div className="state-panel error">
+              <strong>Live Pulse unavailable</strong>
+              <span>{error}</span>
+            </div>
+          ) : (
+            <div className="state-panel">
+              <strong>No live Pulse yet</strong>
+              <span>{place.name} does not have enough live signals to calculate one.</span>
+            </div>
+          )}
+          <AttentionPanel placeId={place.id} compact />
+        </ContextSection>
       </div>
     )
   }
@@ -173,83 +191,79 @@ function CuratedDetail({ place, places, catalog, onOpenExplore, onSelectPlace, o
 
   return (
     <div className="detail-page">
-      <RiskBanner riskValue={pulse.dimensions.risk} evidence={pulse.evidence?.risk} />
+      {officialBlocks}
 
-      <PulseHero
-        place={place}
-        pulse={pulse}
-        trend={trend}
-        selectedDimension={selectedDimension}
-        onSelectDimension={setSelectedDimension}
-      />
+      <ContextSection
+        title={`Live signals around ${place.name}`}
+        description={
+          <>
+            The live Pulse combines news, events, weather, flights and online attention into an experimental daily
+            reading. It is not the Pressure Index and has no published track record. Social media signals carry no
+            weight in either score until Gate 4 is scored, around March 2028.
+          </>
+        }
+      >
+        <RiskBanner riskValue={pulse.dimensions.risk} evidence={pulse.evidence?.risk} />
 
-      <div className="detail-grid">
-        <NarrativePanel
-          narrative={pulse.narrative}
-          headline={pulse.interpretation.headline}
-          strengths={pulse.interpretation.strengths}
-          weaknesses={pulse.interpretation.weaknesses}
+        <PulseHero
+          place={place}
+          pulse={pulse}
+          trend={trend}
+          selectedDimension={selectedDimension}
+          onSelectDimension={setSelectedDimension}
         />
-        <EvidencePanel
-          dimension={activeDimension}
-          evidence={activeEvidence}
-          onInspectSignal={setInspectedSignalId}
-        />
-      </div>
 
-      <div className="detail-grid">
-        <ObservatoryCard observatory={observatory} placeName={place.name} />
-        <div className="detail-stack">
-          <DemographicsCard demographics={demographics} visitorPressureSignal={visitorPressureSignal} />
-          <EconomicCard
-            turnoverSignal={turnoverSignal}
-            relatedArticles={pulse.evidence?.economic?.related_articles ?? []}
+        <div className="detail-grid">
+          <NarrativePanel
+            narrative={pulse.narrative}
+            headline={pulse.interpretation.headline}
+            strengths={pulse.interpretation.strengths}
+            weaknesses={pulse.interpretation.weaknesses}
+          />
+          <EvidencePanel
+            dimension={activeDimension}
+            evidence={activeEvidence}
+            onInspectSignal={setInspectedSignalId}
           />
         </div>
-      </div>
 
-      <PlaceContext place={place} places={places} onSelectPlace={onSelectPlace} />
+        <AttentionPanel placeId={place.id} compact />
 
-      <ForecastCard placeId={place.id} onOpenOutlook={onOpenOutlook} />
-      <AttentionPanel placeId={place.id} compact />
-      <InboundEconomyPanel placeId={place.id} />
-
-      <PlaceStatistics place={place} catalog={catalog} onOpenExplore={onOpenExplore} />
-
-      <section className="section-block">
-        <div className="section-title">
-          <div>
-            <p className="eyebrow">Intelligence feed</p>
-            <h2>News &amp; video coverage</h2>
-          </div>
-          <span>{content.length} items</span>
-        </div>
-        <div className="card content-feed-card">
-          <ContentFeed items={content} />
-        </div>
-      </section>
-
-      <section className="section-block">
-        <div className="section-title">
-          <div>
-            <p className="eyebrow">Signal over time</p>
-            <h2>Pulse history</h2>
-          </div>
-        </div>
-        <div className="card history-card">
-          <HistoryChart history={history} />
-        </div>
-      </section>
-
-      {anomaly?.detected && (
         <section className="section-block">
-          <div className="card anomaly-card">
-            <p className="eyebrow">Anomaly</p>
-            <strong>{anomaly.message}</strong>
-            <span>Severity: {anomaly.severity}</span>
+          <div className="section-title">
+            <div>
+              <p className="eyebrow">Coverage</p>
+              <h2>News and video</h2>
+            </div>
+            <span>{content.length} items</span>
+          </div>
+          <div className="card content-feed-card">
+            <ContentFeed items={content} />
           </div>
         </section>
-      )}
+
+        <section className="section-block">
+          <div className="section-title">
+            <div>
+              <p className="eyebrow">Over time</p>
+              <h2>Live Pulse history</h2>
+            </div>
+          </div>
+          <div className="card history-card">
+            <HistoryChart history={history} />
+          </div>
+        </section>
+
+        {anomaly?.detected && (
+          <section className="section-block">
+            <div className="card anomaly-card">
+              <p className="eyebrow">Anomaly in the live Pulse</p>
+              <strong>{anomaly.message}</strong>
+              <span>Severity: {anomaly.severity}</span>
+            </div>
+          </section>
+        )}
+      </ContextSection>
 
       {inspectedSignalId !== null && (
         <LineageDrawer

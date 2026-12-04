@@ -3,6 +3,7 @@ import './App.css'
 import { request } from './api/client'
 import { getCatalog, listViews } from './api/explore'
 import { getPlaces } from './api/places'
+import { ContextNote } from './components/context/ContextNote'
 import { CommandPalette } from './components/shell/CommandPalette'
 import { NAV, type View } from './components/shell/nav'
 import { Sidebar } from './components/shell/Sidebar'
@@ -10,6 +11,7 @@ import { DEFAULT_CHART, DEFAULT_QUERY } from './lib/chart'
 import { DashboardPage } from './pages/DashboardPage'
 import { DetailPage } from './pages/DetailPage'
 import { ExplorePage, type ExploreDraft } from './pages/ExplorePage'
+import { IndexPage } from './pages/IndexPage'
 import { MapPage } from './pages/MapPage'
 import { AttentionPage } from './pages/AttentionPage'
 import { ObservatoryPage } from './pages/ObservatoryPage'
@@ -22,7 +24,7 @@ import { isCurated, placeSubtitle } from './lib/places'
 const HEALTH_POLL_MS = 30_000
 
 function App() {
-  const [view, setView] = useState<View>('dashboard')
+  const [view, setView] = useState<View>('index')
   const [places, setPlaces] = useState<Place[]>([])
   const [selectedPlaceId, setSelectedPlaceId] = useState<number | null>(null)
   const [loadingPlaces, setLoadingPlaces] = useState(true)
@@ -120,6 +122,7 @@ function App() {
       <Sidebar
         view={view}
         detailEnabled={Boolean(selectedPlace)}
+        detailLabel={selectedPlace?.name}
         onNavigate={setView}
         onOpenPalette={() => setPaletteOpen(true)}
       />
@@ -154,6 +157,16 @@ function App() {
             </div>
           )}
 
+          {view === 'index' && (
+            <IndexPage
+              places={places}
+              onOpenPlace={(placeId) => openPlace(placeId)}
+              onOpenAllRegions={() => setView('observatory')}
+            />
+          )}
+
+          {(view === 'destinations' || view === 'attention') && <ContextNote />}
+
           {view === 'dashboard' && (
             <DashboardPage
               catalog={catalog}
@@ -173,7 +186,7 @@ function App() {
             />
           )}
 
-          {loadingPlaces && view !== 'dashboard' && view !== 'explore' && (
+          {loadingPlaces && view !== 'index' && view !== 'dashboard' && view !== 'explore' && (
             <div className="state-panel loading-panel">
               <span className="spinner" />
               Loading destinations...

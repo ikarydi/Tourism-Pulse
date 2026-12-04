@@ -34,8 +34,8 @@ export function PulseHero({
       <div className="pulse-hero-top">
         <div>
           <p className="eyebrow">
-            Current pulse / {place.name.toUpperCase()}
-            {place.country_code ? ` · ${place.country_code}` : ''}
+            Live Pulse · {place.name}
+            {place.country_code ? ` · ${place.country_code}` : ''} · experimental
           </p>
           <div className="pulse-hero-score-row">
             <span className="pulse-hero-score">{Math.round(pulse.pulse)}</span>

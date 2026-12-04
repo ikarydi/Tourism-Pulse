@@ -1,6 +1,23 @@
 .detail-page {
   display: flex;
   flex-direction: column;
+  gap: var(--space-5);
+}
+
+.detail-page > .detail-grid,
+.detail-page > .section-block,
+.context-section .detail-grid,
+.context-section .section-block,
+.context-section .pulse-hero {
+  margin-bottom: 0;
+}
+
+.context-section > :not(.context-section-head) + :not(.context-section-head) {
+  margin-top: var(--space-5);
+}
+
+.detail-grid-even {
+  grid-template-columns: 1fr 1fr;
 }
 
 .detail-grid {
@@ -15,7 +32,8 @@
 }
 
 @media (max-width: 900px) {
-  .detail-grid {
+  .detail-grid,
+  .detail-grid-even {
     grid-template-columns: 1fr;
   }
 }

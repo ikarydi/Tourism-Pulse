@@ -92,7 +92,7 @@
 .map-chart-canvas {
   width: 100%;
   border-radius: var(--radius-md);
-  background: #050a10;
+  background: var(--map-sea);
 }
 
 .map-chart-legend {

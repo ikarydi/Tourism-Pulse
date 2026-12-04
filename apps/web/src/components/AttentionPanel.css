@@ -143,18 +143,18 @@
   position: relative;
   height: 8px;
   border-radius: 4px;
-  background: rgba(163, 196, 224, 0.08);
+  background: var(--surface-sunken);
 }
 
 .share-fill {
   position: absolute;
   inset: 0 auto 0 0;
   border-radius: 4px;
-  background: rgba(95, 211, 232, 0.7);
+  background: var(--chart-primary);
 }
 
 .share-fill.topic {
-  background: rgba(232, 194, 106, 0.65);
+  background: var(--chart-secondary);
 }
 
 .europe-mark {
