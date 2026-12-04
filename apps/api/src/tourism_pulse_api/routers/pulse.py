@@ -17,6 +17,7 @@ from tourism_pulse_api.pulse.seasonal_signal_adapter import (
     SEASONAL_SIGNAL_TYPES,
     process_seasonal_signal,
 )
+from tourism_pulse_api.pulse.signal_adapter import CONTEXT_ONLY_SIGNAL_TYPES
 from tourism_pulse_api.pulse.signal_normalization import SIGNAL_NORMALIZERS
 from tourism_pulse_api.pulse.signal_processing import process_signal
 from tourism_pulse_api.pulse.source_registry import (
@@ -89,6 +90,9 @@ def calculate_place_pulse(
     for signal in signals:
         signal_type = signal.signal_type.strip().lower()
 
+        if signal_type in CONTEXT_ONLY_SIGNAL_TYPES:
+            # Social signals are context only until Gate 4 is scored.
+            continue
         if signal_type in SEASONAL_SIGNAL_TYPES:
             seasonal_signals_by_type.setdefault(
                 (signal_type, signal.observed_at.month), []

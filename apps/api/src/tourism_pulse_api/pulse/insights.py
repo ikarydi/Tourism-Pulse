@@ -33,7 +33,7 @@ from tourism_pulse_api.db.models.signal import Signal
 from tourism_pulse_api.db.models.video_item import VideoItem
 from tourism_pulse_api.pulse.calculator import PulseResult
 from tourism_pulse_api.pulse.coefficients import DIMENSION_WEIGHTS
-from tourism_pulse_api.pulse.signal_adapter import DIMENSION_MAP
+from tourism_pulse_api.pulse.signal_adapter import CONTEXT_ONLY_SIGNAL_TYPES, DIMENSION_MAP
 
 # Caps keep both the API response and (later) the narrative prompt built
 # from it compact - a place with a long ingestion history can have
@@ -47,6 +47,8 @@ _MAX_RELATED_ITEMS = 3
 # dimension -> {signal_types}.
 _SIGNAL_TYPES_BY_DIMENSION: dict[str, set[str]] = {}
 for _signal_type, _dimension in DIMENSION_MAP.items():
+    if _signal_type in CONTEXT_ONLY_SIGNAL_TYPES:
+        continue
     _SIGNAL_TYPES_BY_DIMENSION.setdefault(_dimension, set()).add(_signal_type)
 
 
