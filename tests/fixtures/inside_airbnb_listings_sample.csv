@@ -1,0 +1,5 @@
+id,name,host_id,host_name,neighbourhood_group,neighbourhood,latitude,longitude,room_type,price,minimum_nights,number_of_reviews,last_review,reviews_per_month,calculated_host_listings_count,availability_365,number_of_reviews_ltm,license
+1001,Sea view flat,501,Maria,,Chania,35.5138,24.0180,Entire home/apt,120.0,2,40,2026-09-01,1.2,3,200,12,
+1002,Old town room,502,Nikos,,Chania,35.5150,24.0170,Private room,55.0,1,3,2025-06-01,0.1,1,90,0,
+1003,Villa,501,Maria,,Rethymno,35.3660,24.4820,Entire home/apt,,3,10,2026-08-01,0.5,3,300,4,
+1004,Studio,503,Eleni,,Heraklion,35.3387,25.1442,Entire home/apt,80.0,2,0,,,1,365,0,

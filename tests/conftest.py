@@ -151,6 +151,7 @@ def _seed_sources(session_factory) -> None:
         {"name": "wikipedia", "category": "social", "reliability": "0.750"},
         {"name": "gdacs", "category": "official", "reliability": "0.900"},
         {"name": "gisco", "category": "official", "reliability": "1.000"},
+        {"name": "inside_airbnb", "category": "commercial", "reliability": "0.750"},
         {
             "name": "openaq",
             "category": "official",
