@@ -48,6 +48,19 @@ KSH_AREA_ARTICLES: dict[str, dict[str, list[str]]] = {
 }
 
 
+# Towns and sights inside a curated destination, by English article title.
+# Each one's views are kept as a breakdown of the destination (dimension
+# "article") so the brief can show where on the island interest moves. They
+# never change the destination's own total, which earlier research used.
+DESTINATION_SUB_ARTICLES: dict[str, tuple[str, ...]] = {
+    "Crete": (
+        "Chania", "Heraklion", "Rethymno", "Agios Nikolaos, Crete", "Hersonissos",
+        "Malia, Crete", "Elounda", "Sitia", "Ierapetra", "Knossos", "Samaria Gorge",
+        "Balos", "Elafonisi", "Spinalonga",
+    ),
+}  # fmt: skip
+
+
 @dataclass(frozen=True)
 class Article:
     language: str

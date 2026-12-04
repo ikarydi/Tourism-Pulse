@@ -8,7 +8,9 @@ The total (`wikipedia_views_monthly`) is the English and German articles
 (Hungarian too for KSH tourism areas), as used since the nowcast research.
 Views per language edition - the market languages in articles.py plus the
 place's own - go to signal_breakdowns under the same signal type, as a read
-on which source markets are looking.
+on which source markets are looking. Curated towns and sights inside a
+destination (DESTINATION_SUB_ARTICLES, e.g. Chania or Knossos for Crete) go
+to signal_breakdowns too, under dimension "article", and leave the total as is.
 
 About 2,000 articles are fetched per run. Each answer is cached on disk for the
 run month, so an interrupted run resumes where it stopped and the weekly
@@ -36,6 +38,7 @@ from tourism_pulse_api.db.models import Place, Signal, SignalBreakdown
 from tourism_pulse_api.db.session import SessionLocal
 from tourism_pulse_api.ingestion.raw_archive import archive_raw_observation
 from tourism_pulse_api.ingestion.wikipedia_monthly.articles import (
+    DESTINATION_SUB_ARTICLES,
     DESTINATION_TITLES,
     KSH_AREA_ARTICLES,
     LOCAL_LANGUAGES,
@@ -154,6 +157,32 @@ def _articles_for(
     return totals, editions, unresolved
 
 
+def _sub_articles_for(places: list[Place]) -> dict[int, dict[str, list[Article]]]:
+    """Per destination with curated towns and sights: English title -> the
+    English and German articles summed for it (the same rule as the total).
+    Titles with no unambiguous article are left out."""
+    wanted = {
+        place.id: DESTINATION_SUB_ARTICLES[place.name]
+        for place in places
+        if place.place_type == "destination" and place.name in DESTINATION_SUB_ARTICLES
+    }
+    if not wanted:
+        return {}
+    resolved = resolve_titles(sorted({title for titles in wanted.values() for title in titles}))
+    out: dict[int, dict[str, list[Article]]] = {}
+    for place_id, titles in wanted.items():
+        parts: dict[str, list[Article]] = {}
+        for title in titles:
+            found = resolved.get(title)
+            if found is None:
+                continue
+            parts[title] = [Article("en", found["en"])] + (
+                [Article("de", found["de"])] if "de" in found else []
+            )
+        out[place_id] = parts
+    return out
+
+
 def _month_end(month: str) -> datetime:
     year, number = int(month[:4]), int(month[4:6])
     next_month = date(year + (number == 12), number % 12 + 1, 1)
@@ -191,6 +220,7 @@ def run(argv: list[str] | None = None) -> int:
     try:
         places = db.query(Place).filter(Place.place_type.in_(["country", "destination"])).all()
         totals, editions, unresolved = _articles_for(places)
+        sub_articles = _sub_articles_for(places)
         # End the read transaction before the long fetch: an open one holds
         # locks that block migrations for the whole run.
         db.commit()
@@ -205,10 +235,21 @@ def run(argv: list[str] | None = None) -> int:
                     titles = ", ".join(f"{a.language}:{a.title}" for a in totals[place.id])
                     languages = ", ".join(a.language for a in editions.get(place.id, []))
                     print(f"[DRY RUN] {place.name}: {titles} | editions: {languages}")
+                if place.id in sub_articles:
+                    print(f"    towns and sights: {', '.join(sub_articles[place.id])}")
             return 0
 
         unique = sorted(
-            {a for items in [*totals.values(), *editions.values()] for a in items}, key=str
+            {
+                a
+                for items in [
+                    *totals.values(),
+                    *editions.values(),
+                    *(items for parts in sub_articles.values() for items in parts.values()),
+                ]
+                for a in items
+            },
+            key=str,
         )
 
         _prune_cache(args.cache_dir, end)
@@ -271,6 +312,20 @@ def run(argv: list[str] | None = None) -> int:
                             "source": SOURCE_NAME,
                         }
                     )
+        for place_id, parts in sub_articles.items():
+            for title, items in parts.items():
+                for month, views in _summed(items, fetched, current_month).items():
+                    breakdowns.append(
+                        {
+                            "place_id": place_id,
+                            "signal_type": SIGNAL_TYPE,
+                            "observed_at": _month_end(month),
+                            "dimension": "article",
+                            "key": title,
+                            "value": views,
+                            "source": SOURCE_NAME,
+                        }
+                    )
         for start in range(0, len(rows), 1000):
             statement = insert(Signal).values(rows[start : start + 1000])
             statement = statement.on_conflict_do_update(
@@ -290,7 +345,7 @@ def run(argv: list[str] | None = None) -> int:
             db.execute(statement)
         db.commit()
         print(f"[INGESTED] {len(rows)} monthly values for {len(totals)} places")
-        print(f"    and {len(breakdowns)} language values, from {len(fetched)} articles")
+        print(f"    and {len(breakdowns)} breakdown values, from {len(fetched)} articles")
     finally:
         db.close()
     return 0
