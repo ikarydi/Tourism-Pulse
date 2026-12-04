@@ -40,7 +40,8 @@ export function PulseHero({
           <div className="pulse-hero-score-row">
             <span className="pulse-hero-score">{Math.round(pulse.pulse)}</span>
             <div className="pulse-hero-score-meta">
-              <span className={`badge badge-${status === 'Strong' ? 'good' : status === 'Moderate' ? 'warn' : 'bad'}`}>
+              {/* Neutral on purpose: red/amber/green belong to the Pressure Index. */}
+              <span className="badge badge-neutral">
                 {status}
               </span>
               <span>out of 100</span>

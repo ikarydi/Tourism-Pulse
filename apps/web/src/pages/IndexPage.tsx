@@ -97,9 +97,9 @@ export function IndexPage({
             percentiles. No models, no social media, no black box.
           </p>
           <div className="index-ramp" aria-label="Score bands">
-            <span className="band-pill low">Low · below 40</span>
-            <span className="band-pill moderate">Moderate · 40 to 70</span>
-            <span className="band-pill high">High · 70 and above</span>
+            <span className="band-pill low">Low, below 40</span>
+            <span className="band-pill moderate">Moderate, 40 to 70</span>
+            <span className="band-pill high">High, 70 and above</span>
           </div>
         </div>
         <dl className="index-stats">
@@ -183,6 +183,7 @@ export function IndexPage({
           )}
 
           {!!ranked.length && (
+            <div className="index-list-wrap">
             <ol className="index-list">
               <li className="index-list-head" aria-hidden="true">
                 <span>#</span>
@@ -239,6 +240,7 @@ export function IndexPage({
                 )
               })}
             </ol>
+            </div>
           )}
           <p className="index-footnote">
             Bars show each indicator's percentile among European regions at the same NUTS level: a full bar is the most

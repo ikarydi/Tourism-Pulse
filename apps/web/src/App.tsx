@@ -38,6 +38,8 @@ function App() {
   const [viewsVersion, setViewsVersion] = useState(0)
   // The place the Outlook page opens on when reached from a place page.
   const [outlookFocus, setOutlookFocus] = useState<number | null>(null)
+  // Name the Destination nav item only once someone has opened a place.
+  const [placeOpened, setPlaceOpened] = useState(false)
   const [apiOnline, setApiOnline] = useState<boolean | null>(null)
   const [checkedAt, setCheckedAt] = useState<Date | null>(null)
 
@@ -110,6 +112,7 @@ function App() {
 
   function openPlace(placeId: number, options?: { keepView?: boolean }) {
     setSelectedPlaceId(placeId)
+    setPlaceOpened(true)
     if (!options?.keepView) setView('detail')
   }
 
@@ -122,7 +125,7 @@ function App() {
       <Sidebar
         view={view}
         detailEnabled={Boolean(selectedPlace)}
-        detailLabel={selectedPlace?.name}
+        detailLabel={placeOpened ? selectedPlace?.name : undefined}
         onNavigate={setView}
         onOpenPalette={() => setPaletteOpen(true)}
       />
@@ -131,7 +134,7 @@ function App() {
         <header className="app-topbar">
           <div className="app-topbar-title">
             <h1>{title}</h1>
-            <p>{description}</p>
+            {view !== 'index' && <p>{description}</p>}
           </div>
           <div className="app-topbar-actions">
             {view === 'detail' && (

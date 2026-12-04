@@ -70,6 +70,7 @@ export function DetailPage(props: DetailProps) {
 function CuratedDetail({ place, places, catalog, onOpenExplore, onSelectPlace, onOpenOutlook }: DetailProps) {
   const [state, setState] = useState<State>(EMPTY_STATE)
   const [loading, setLoading] = useState(true)
+  const [contextLoading, setContextLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [selectedDimension, setSelectedDimension] = useState<DimensionKey | null>(null)
   const [inspectedSignalId, setInspectedSignalId] = useState<number | null>(null)
@@ -77,31 +78,40 @@ function CuratedDetail({ place, places, catalog, onOpenExplore, onSelectPlace, o
   useEffect(() => {
     let cancelled = false
     setLoading(true)
+    setContextLoading(true)
     setError(null)
     setState(EMPTY_STATE)
     setSelectedDimension(null)
 
-    async function load() {
-      const [
-        pulseResult,
-        historyResult,
-        trendResult,
-        anomalyResult,
-        signalsResult,
-        demographicsResult,
-        contentResult,
-        observatoryResult,
-      ] = await Promise.allSettled([
-          getPlacePulse(place.id),
-          getPlaceHistory(place.id),
-          getPlaceTrend(place.id),
-          getPlaceAnomaly(place.id),
-          getPlaceSignals(place.id),
-          getPlaceDemographics(place.id),
-          getPlaceContent(place.id),
-          getPlaceObservatory(place.id),
-        ])
+    const settled = <T,>(result: PromiseSettledResult<T>, fallback: T): T =>
+      result.status === 'fulfilled' ? result.value : fallback
 
+    // Official statistics first: the Pressure Index is cheap to read and should
+    // not wait for the live Pulse, which can take seconds (narrative included).
+    async function loadOfficial() {
+      const [signalsResult, demographicsResult, observatoryResult] = await Promise.allSettled([
+        getPlaceSignals(place.id),
+        getPlaceDemographics(place.id),
+        getPlaceObservatory(place.id),
+      ])
+      if (cancelled) return
+      setState((current) => ({
+        ...current,
+        signals: settled(signalsResult, []),
+        demographics: settled(demographicsResult, []),
+        observatory: settled(observatoryResult, null),
+      }))
+      setLoading(false)
+    }
+
+    async function loadContext() {
+      const [pulseResult, historyResult, trendResult, anomalyResult, contentResult] = await Promise.allSettled([
+        getPlacePulse(place.id),
+        getPlaceHistory(place.id),
+        getPlaceTrend(place.id),
+        getPlaceAnomaly(place.id),
+        getPlaceContent(place.id),
+      ])
       if (cancelled) return
 
       if (pulseResult.status === 'rejected') {
@@ -113,20 +123,19 @@ function CuratedDetail({ place, places, catalog, onOpenExplore, onSelectPlace, o
         if (!message.includes('No signals')) setError(message)
       }
 
-      setState({
-        pulse: pulseResult.status === 'fulfilled' ? pulseResult.value : null,
-        history: historyResult.status === 'fulfilled' ? historyResult.value : [],
-        trend: trendResult.status === 'fulfilled' ? trendResult.value : null,
-        anomaly: anomalyResult.status === 'fulfilled' ? anomalyResult.value : null,
-        signals: signalsResult.status === 'fulfilled' ? signalsResult.value : [],
-        demographics: demographicsResult.status === 'fulfilled' ? demographicsResult.value : [],
-        content: contentResult.status === 'fulfilled' ? contentResult.value : [],
-        observatory: observatoryResult.status === 'fulfilled' ? observatoryResult.value : null,
-      })
-      setLoading(false)
+      setState((current) => ({
+        ...current,
+        pulse: settled(pulseResult, null),
+        history: settled(historyResult, []),
+        trend: settled(trendResult, null),
+        anomaly: settled(anomalyResult, null),
+        content: settled(contentResult, []),
+      }))
+      setContextLoading(false)
     }
 
-    void load()
+    void loadOfficial()
+    void loadContext()
     return () => {
       cancelled = true
     }
@@ -140,7 +149,7 @@ function CuratedDetail({ place, places, catalog, onOpenExplore, onSelectPlace, o
     return (
       <div className="state-panel loading-panel">
         <span className="spinner" />
-        Loading destination intelligence...
+        Loading official statistics...
       </div>
     )
   }
@@ -169,7 +178,12 @@ function CuratedDetail({ place, places, catalog, onOpenExplore, onSelectPlace, o
       <div className="detail-page">
         {officialBlocks}
         <ContextSection title={`Live signals around ${place.name}`}>
-          {error ? (
+          {contextLoading ? (
+            <div className="state-panel loading-panel">
+              <span className="spinner" />
+              Calculating the live Pulse...
+            </div>
+          ) : error ? (
             <div className="state-panel error">
               <strong>Live Pulse unavailable</strong>
               <span>{error}</span>

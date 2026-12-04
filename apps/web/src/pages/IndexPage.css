@@ -106,8 +106,13 @@
 
 /* --- ranking list --- */
 
+.index-list-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius-lg);
+}
+
 .index-list {
-  --index-cols: 40px minmax(170px, 1.5fr) 128px repeat(4, minmax(92px, 1fr));
+  --index-cols: 32px minmax(150px, 1.5fr) 120px repeat(4, minmax(64px, 1fr));
   list-style: none;
   margin: 0;
   padding: 0;
@@ -350,6 +355,12 @@
   color: var(--accent);
   font-size: 12px;
   font-weight: 600;
+}
+
+@media (max-width: 1360px) {
+  .index-bar-value {
+    display: none;
+  }
 }
 
 @media (max-width: 1240px) {
