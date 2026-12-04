@@ -54,3 +54,64 @@ def test_month_is_paged_to_the_end() -> None:
 
 def test_month_over_the_page_cap_is_not_stored() -> None:
     assert month_result(lambda cursor: _page(["x"], "more"), max_pages=3) is None
+
+
+class _Response:
+    def __init__(self, text: str) -> None:
+        self._text = text
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return False
+
+    def read(self) -> bytes:
+        return self._text.encode()
+
+
+def _http_error(code: int):
+    import urllib.error
+    from email.message import Message
+
+    return urllib.error.HTTPError("https://bsky.social", code, "error", Message(), None)
+
+
+def test_search_retries_a_bad_gateway(monkeypatch) -> None:
+    from tourism_pulse_api.ingestion.bluesky import client
+
+    answers = [_http_error(502), _http_error(503), _Response('{"posts": []}')]
+
+    def fake_urlopen(*_args, **_kwargs):
+        answer = answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    monkeypatch.setattr(client.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(client.time, "sleep", lambda _seconds: None)
+
+    text = client.search_page(token="t", query="Crete", since="a", until="b", cursor=None)
+
+    assert text == '{"posts": []}'
+    assert answers == []
+
+
+def test_search_does_not_retry_a_client_error(monkeypatch) -> None:
+    import urllib.error
+
+    import pytest
+    from tourism_pulse_api.ingestion.bluesky import client
+
+    calls = []
+
+    def fake_urlopen(*_args, **_kwargs):
+        calls.append(1)
+        raise _http_error(400)
+
+    monkeypatch.setattr(client.urllib.request, "urlopen", fake_urlopen)
+    monkeypatch.setattr(client.time, "sleep", lambda _seconds: None)
+
+    with pytest.raises(urllib.error.HTTPError):
+        client.search_page(token="t", query="Crete", since="a", until="b", cursor=None)
+    assert len(calls) == 1

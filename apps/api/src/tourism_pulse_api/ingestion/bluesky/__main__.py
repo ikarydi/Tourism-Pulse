@@ -12,6 +12,7 @@ bluesky_felt_pressure_share (0-1), for countries and curated destinations.
 import argparse
 import json
 import sys
+import urllib.error
 from datetime import date
 
 from tourism_pulse_api.ingestion.bluesky.client import SEARCH_URL, create_session, search_page
@@ -73,6 +74,7 @@ def run(argv: list[str] | None = None) -> int:
         values: list[MonthlyValue] = []
         archive: dict[str, dict[str, object]] = {}
         skipped: list[str] = []
+        failed: list[str] = []
         for place in places:
             for month in months:
 
@@ -85,7 +87,14 @@ def run(argv: list[str] | None = None) -> int:
                         cursor=cursor,
                     )
 
-                result = month_result(fetch)
+                try:
+                    result = month_result(fetch)
+                except (urllib.error.HTTPError, TimeoutError) as exc:
+                    # Still failing after the client's retries: leave this
+                    # month out (it is fetched again next run) rather than
+                    # stop the whole run or store a partial count.
+                    failed.append(f"{place.name} {month} ({exc})")
+                    continue
                 if result is None:
                     skipped.append(f"{place.name} {month}")
                     continue
@@ -111,6 +120,8 @@ def run(argv: list[str] | None = None) -> int:
                 }
         if skipped:
             print(f"[SKIPPED] over the page cap: {', '.join(skipped)}", file=sys.stderr)
+        if failed:
+            print(f"[FAILED] retry next run: {', '.join(failed)}", file=sys.stderr)
         # Only aggregates are archived: no post text or handles are kept.
         observation = archive_raw_observation(
             db,
