@@ -19,6 +19,10 @@ SOURCE_RELIABILITY: dict[str, float] = {
     # way a government/official source is.
     "ticketmaster": 0.90,
     "news": 0.85,
+    # Inside Airbnb: a non-profit's quarterly snapshots of public Airbnb
+    # listings. Complete for the areas it covers, but a marketplace's view
+    # of supply, not a register - same tier as wikipedia.
+    "inside_airbnb": 0.75,
     "social": 0.65,
     "unknown": 0.40,
 }

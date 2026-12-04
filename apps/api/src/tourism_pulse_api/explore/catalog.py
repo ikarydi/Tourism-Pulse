@@ -241,6 +241,60 @@ _SIGNALS: dict[str, tuple[str, str, str, str, str, str]] = {
         "avg",
         "Bed places at tourist accommodation.",
     ),
+    "str_listings": (
+        "Short-term rentals",
+        _SUPPLY,
+        "listings",
+        "month",
+        "avg",
+        "Airbnb listings in the area at the snapshot date, with a breakdown by room type. "
+        "Source: Inside Airbnb (CC BY 4.0).",
+    ),
+    "str_active_listings": (
+        "Active short-term rentals",
+        _SUPPLY,
+        "listings",
+        "month",
+        "avg",
+        "Airbnb listings with at least one review in the last 12 months. "
+        "Source: Inside Airbnb (CC BY 4.0).",
+    ),
+    "str_entire_home_share": (
+        "Entire-home share",
+        _SUPPLY,
+        "share",
+        "month",
+        "avg",
+        "Share of Airbnb listings that are a whole home or apartment. "
+        "Source: Inside Airbnb (CC BY 4.0).",
+    ),
+    "str_multi_listing_host_share": (
+        "Multi-listing host share",
+        _SUPPLY,
+        "share",
+        "month",
+        "avg",
+        "Share of Airbnb listings whose host has more than one listing. "
+        "Source: Inside Airbnb (CC BY 4.0).",
+    ),
+    "str_median_availability_365": (
+        "Short-term rental availability",
+        _SUPPLY,
+        "days",
+        "month",
+        "avg",
+        "Median days a listing is open for booking over the next year. "
+        "Source: Inside Airbnb (CC BY 4.0).",
+    ),
+    "str_median_price": (
+        "Short-term rental median price",
+        _SUPPLY,
+        "per night",
+        "month",
+        "avg",
+        "Median nightly price of listings that show one, in local currency. "
+        "Source: Inside Airbnb (CC BY 4.0).",
+    ),
     "accommodation_capacity_annual": (
         "Bed places",
         _SUPPLY,

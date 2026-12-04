@@ -41,6 +41,7 @@ from tourism_pulse_api.ingestion.events.__main__ import run as run_events
 from tourism_pulse_api.ingestion.gdacs.__main__ import run as run_gdacs
 from tourism_pulse_api.ingestion.gdelt.__main__ import run as run_gdelt
 from tourism_pulse_api.ingestion.gdelt_gkg.__main__ import run as run_gdelt_gkg
+from tourism_pulse_api.ingestion.inside_airbnb.__main__ import run as run_inside_airbnb
 from tourism_pulse_api.ingestion.ksh.__main__ import run as run_ksh
 from tourism_pulse_api.ingestion.ksh.parser import SUPPORTED_REGIONS as KSH_SUPPORTED_REGIONS
 from tourism_pulse_api.ingestion.ksh_capacity.__main__ import run as run_ksh_capacity
@@ -361,6 +362,12 @@ SCHEDULED_ADAPTERS: list[ScheduledAdapter] = [
     ScheduledAdapter("reddit", run_reddit, build_argv_reddit, interval_minutes=_ONE_WEEK_MINUTES),
     ScheduledAdapter(
         "bluesky", run_bluesky, build_argv_bluesky, interval_minutes=_ONE_WEEK_MINUTES
+    ),
+    # Short-term-rental supply from Inside Airbnb's quarterly snapshots. Only
+    # 12 months stay public, so a weekly run keeps each one; stored snapshots
+    # are not downloaded again.
+    ScheduledAdapter(
+        "inside_airbnb", run_inside_airbnb, build_argv_once, interval_minutes=_ONE_WEEK_MINUTES
     ),
     # Issues forecasts once a new official month lands; earlier live
     # forecasts are never overwritten.
