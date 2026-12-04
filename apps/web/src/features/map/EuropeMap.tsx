@@ -34,7 +34,7 @@ function trendColor(pulse: Pulse | null | undefined): string {
   if (!pulse) return 'var(--text-faint)'
   if (pulse.trend.direction === 'up') return 'var(--accent)'
   if (pulse.trend.direction === 'down') return 'var(--context)'
-  return 'var(--text-muted)'
+  return 'var(--surface)'
 }
 
 function trendArrow(pulse: Pulse | null | undefined): string {
@@ -137,10 +137,10 @@ function TrendingPanel({ movers, onSelect }: { movers: { up: Mover[]; down: Move
 
   return (
     <div className="map-trending-panel">
-      <p className="eyebrow">Trending now</p>
+      <p className="eyebrow">Live Pulse movers · context</p>
       <div className="map-trending-columns">
         <div>
-          <p className="mini-label positive">Rising</p>
+          <p className="mini-label map-trend-up">Rising</p>
           <ul>
             {movers.up.map(({ place, pulse }) => (
               <li key={place.id}>
@@ -155,7 +155,7 @@ function TrendingPanel({ movers, onSelect }: { movers: { up: Mover[]; down: Move
           </ul>
         </div>
         <div>
-          <p className="mini-label caution">Falling</p>
+          <p className="mini-label map-trend-down">Falling</p>
           <ul>
             {movers.down.map(({ place, pulse }) => (
               <li key={place.id}>
@@ -327,7 +327,7 @@ export function EuropeMap({
               <i style={{ background: 'var(--context)' }} /> Trending down
             </span>
             <span>
-              <i style={{ background: 'var(--text-muted)' }} /> Stable
+              <i style={{ background: 'var(--surface)', border: '1px solid var(--text-muted)' }} /> Stable
             </span>
             <span>
               <i style={{ background: 'var(--text-faint)' }} /> No data yet
@@ -357,10 +357,10 @@ export function EuropeMap({
                     // A white ring + trend-coloured fill reads as a clean
                     // dot over the pressure-coloured regions underneath.
                     // Trend colours avoid the pressure ramp on purpose.
-                    color: place.id === selectedId ? 'var(--text)' : THEME.surface,
+                    color: place.id === selectedId ? THEME.textStrong : THEME.text,
                     fillColor: trendColor(pulse),
-                    fillOpacity: place.id === selectedId ? 0.95 : 0.8,
-                    weight: place.id === selectedId ? 2.5 : 1.5,
+                    fillOpacity: place.id === selectedId ? 1 : 0.9,
+                    weight: place.id === selectedId ? 2.5 : 1.2,
                   }}
                   eventHandlers={{
                     click: () => {
@@ -375,8 +375,8 @@ export function EuropeMap({
         </div>
       </div>
       <p className="map-footnote">
-        Markers are curated destinations and countries: size shows Pulse strength, colour its trend. Regions show
-        official Eurostat indicators.
+        Regions show the Pressure Index and its official Eurostat indicators. Dots are curated destinations and
+        countries: size shows the live Pulse, colour its trend. The Pulse is context only and never enters the index.
         {unlocated > 0 && ` ${unlocated} destination${unlocated === 1 ? '' : 's'} not yet located.`}
       </p>
     </div>
