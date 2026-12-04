@@ -33,7 +33,7 @@ make scheduler   # ingestion scheduler
 
 ## Rules
 - The pulse engine is deterministic: no ML or LLM in scores. Every score carries confidence, freshness and lineage.
-- Airbnb and Booking.com stay stubs. No scraping of sites without a public API or licence.
+- Airbnb and Booking.com stay stubs. No scraping of sites without a public API or licence. Short-term-rental supply comes from Inside Airbnb's CC BY 4.0 snapshots (`ingestion/inside_airbnb`), aggregates only, with credit.
 - Every record stores its source and fetch time. Each adapter gets a contract test that alerts on format changes.
 - Forecasts are published to `tourism-pulse-forecasts`, append-only, with SHA-256 and an RFC 3161 token. Never revise a published batch. A method change gets a new model version.
 - Any new research question gets a pre-registered gate before data is examined.
