@@ -39,9 +39,13 @@ from tourism_pulse_api.ingestion.wikipedia_monthly.__main__ import (
     _articles_for,
     _cached_views,
     _prune_cache,
+    _sub_articles_for,
     _summed,
 )
-from tourism_pulse_api.ingestion.wikipedia_monthly.articles import Article
+from tourism_pulse_api.ingestion.wikipedia_monthly.articles import (
+    DESTINATION_SUB_ARTICLES,
+    Article,
+)
 from tourism_pulse_api.main import app
 from tourism_pulse_api.observatory.pressure import Ranker, pressure_for_codes
 
@@ -531,3 +535,25 @@ def test_pulse_compares_monthly_nights_with_the_same_month_of_earlier_years() ->
     # Only seasonal signals: a Pulse exists only if the baselines were found.
     assert response.status_code == 200
     assert response.json()["pulse"] > 0
+
+
+def test_wikipedia_sub_articles_split_a_destination_without_touching_its_total() -> None:
+    places = [
+        Place(id=1, name="Crete", place_type="destination"),
+        Place(id=2, name="Gyula", place_type="destination"),
+    ]
+    resolved = {title: None for title in DESTINATION_SUB_ARTICLES["Crete"]}
+    resolved["Chania"] = {"en": "Chania", "de": "Chania", "el": "Χανιά"}
+    resolved["Knossos"] = {"en": "Knossos"}
+    with patch(
+        "tourism_pulse_api.ingestion.wikipedia_monthly.__main__.resolve_titles",
+        return_value=resolved,
+    ):
+        parts = _sub_articles_for(places)
+
+    # Only Crete has curated parts; each is English + German, like the total.
+    assert list(parts) == [1]
+    assert {title: [(a.language, a.title) for a in items] for title, items in parts[1].items()} == {
+        "Chania": [("en", "Chania"), ("de", "Chania")],
+        "Knossos": [("en", "Knossos")],
+    }
