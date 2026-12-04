@@ -1,4 +1,4 @@
-import { formatIndicatorValue, ordinal, pressureBand } from '../lib/observatory'
+import { bandLabel, formatIndicatorValue, ordinal, pressureBand } from '../lib/observatory'
 import type { Observatory } from '../types/observatory'
 import './ObservatoryCard.css'
 
@@ -27,7 +27,7 @@ export function ObservatoryCard({
         <div className="observatory-headline">
           <span className="observatory-score">{score.toFixed(0)}</span>
           <div className="observatory-headline-meta">
-            {level && <span className={`band-pill ${level}`}>{level} pressure</span>}
+            {level && <span className={`band-pill ${level}`}>{bandLabel(level)} pressure</span>}
             <span>out of 100</span>
           </div>
         </div>

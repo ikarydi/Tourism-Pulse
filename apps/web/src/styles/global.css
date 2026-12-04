@@ -392,10 +392,6 @@ a {
   white-space: nowrap;
 }
 
-.band-pill::first-letter {
-  text-transform: uppercase;
-}
-
 .band-pill::before {
   content: '';
   width: 7px;

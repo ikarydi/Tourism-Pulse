@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { getObservatoryRanking } from '../api/observatory'
 import { CONTEXT_RULE } from '../components/context/ContextNote'
-import { formatIndicatorValue, OBSERVATORY_INDICATORS, pressureBand } from '../lib/observatory'
+import { bandLabel, formatIndicatorValue, OBSERVATORY_INDICATORS, pressureBand } from '../lib/observatory'
 import { isCurated } from '../lib/places'
 import type { IndicatorReading, ObservatoryRanking } from '../types/observatory'
 import type { Place } from '../types/place'
@@ -211,7 +211,7 @@ export function IndexPage({
                       </span>
                       <span className={`index-score ${band}`}>
                         <strong className="num">{row.score?.toFixed(0)}</strong>
-                        <span className={`band-pill ${band}`}>{band}</span>
+                        <span className={`band-pill ${band}`}>{bandLabel(band)}</span>
                       </span>
                       {OBSERVATORY_INDICATORS.map((indicator) => {
                         const reading = readingOf(row, indicator.key)
@@ -242,6 +242,7 @@ export function IndexPage({
             </ol>
             </div>
           )}
+          {!!ranked.length && (
           <p className="index-footnote">
             Bars show each indicator's percentile among European regions at the same NUTS level: a full bar is the most
             pressured region in Europe. Hover a bar for the rank and year.{' '}
@@ -249,6 +250,7 @@ export function IndexPage({
               {total ? `See all ${total.toLocaleString()} ranked regions, areas and cities` : 'See every ranked region'}
             </button>
           </p>
+          )}
         </section>
 
         <aside className="index-aside">
