@@ -91,7 +91,7 @@ function MapInfoPanel({
           <div className="map-info-score-row">
             <div className="map-info-score">
               <strong>{Math.round(pulse.pulse)}</strong>
-              <span className={`badge badge-${scoreStatus(pulse.pulse) === 'Strong' ? 'good' : scoreStatus(pulse.pulse) === 'Moderate' ? 'warn' : 'bad'}`}>
+              <span className="badge badge-neutral">
                 {scoreStatus(pulse.pulse)}
               </span>
             </div>

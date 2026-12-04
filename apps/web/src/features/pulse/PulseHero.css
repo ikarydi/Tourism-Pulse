@@ -52,12 +52,12 @@
 
 .pulse-hero-trend.up .pulse-hero-trend-arrow,
 .pulse-hero-trend.up strong {
-  color: var(--status-good);
+  color: var(--accent);
 }
 
 .pulse-hero-trend.down .pulse-hero-trend-arrow,
 .pulse-hero-trend.down strong {
-  color: var(--status-bad);
+  color: var(--context);
 }
 
 .pulse-hero-trend div {
