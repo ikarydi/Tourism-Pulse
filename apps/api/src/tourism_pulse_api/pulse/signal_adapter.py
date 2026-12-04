@@ -61,6 +61,19 @@ DIMENSION_MAP: dict[str, str] = {
     "video_economic_mentions": "economic",
 }
 
+# Social-media signals stay context only until Gate 4 is scored (around
+# Mar 2028; see research/gate4/PREREGISTRATION.md). They are stored, shown
+# and queryable, but never feed a Pulse dimension. YouTube's totalResults
+# is also capped at 1,000,000, so search_interest saturates at the cap.
+CONTEXT_ONLY_SIGNAL_TYPES: frozenset[str] = frozenset(
+    {
+        "search_interest",
+        "video_event_mentions",
+        "video_risk_mentions",
+        "video_economic_mentions",
+    }
+)
+
 
 def signal_to_input(
     signal: Signal,
