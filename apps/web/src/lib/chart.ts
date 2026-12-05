@@ -3,8 +3,8 @@ import { placeSubtitle } from './places'
 
 // Categorical palette from the design tokens, extended for many series.
 export const SERIES_COLORS = [
-  '#5fd3e8', '#f38a67', '#7bcf9e', '#e8c26a', '#a794f2', '#f0637f',
-  '#8be7f5', '#c9a0dc', '#9ad0a8', '#f5b58f', '#6fa8dc', '#d6d68a',
+  '#0d5e7b', '#c4623f', '#3f7f62', '#b9771c', '#6a5a9c', '#b23b55',
+  '#4f9bb8', '#9c7fbf', '#7fae95', '#d79a6a', '#3d6fa8', '#8f8a3c',
 ]
 
 export const CHART_TYPES: { type: ChartType; label: string; hint: string }[] = [

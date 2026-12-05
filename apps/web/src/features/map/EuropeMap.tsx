@@ -12,6 +12,7 @@ import type { ObservatoryRanking } from '../../types/observatory'
 import { LandBasemap } from './LandBasemap'
 import { RegionLayer } from './RegionLayer'
 import { loadShapes, REGION_MEASURES, REGION_RAMP, type RegionMeasure } from './regionShapes'
+import { THEME } from '../../lib/theme'
 
 // Centered/zoomed to frame continental Europe at a glance.
 const EUROPE_CENTER: [number, number] = [52.5, 14]
@@ -25,15 +26,15 @@ function isLocated(place: Place): place is LocatedPlace {
   return typeof place.latitude === 'number' && typeof place.longitude === 'number'
 }
 
-// Colors follow the same trend semantics used everywhere else in the app
-// (status-good/status-bad/status-warn), so a user who has seen one
-// recognizes the other. CSS custom properties resolve fine when assigned
-// via Leaflet's inline path styles.
+// The dots show the live Pulse, which is context only, so their colours
+// stay clear of the pressure ramp (sage / ochre / terracotta) used by the
+// regions underneath. CSS custom properties resolve fine when assigned via
+// Leaflet's inline path styles.
 function trendColor(pulse: Pulse | null | undefined): string {
   if (!pulse) return 'var(--text-faint)'
-  if (pulse.trend.direction === 'up') return 'var(--status-good)'
-  if (pulse.trend.direction === 'down') return 'var(--status-bad)'
-  return 'var(--status-warn)'
+  if (pulse.trend.direction === 'up') return 'var(--accent)'
+  if (pulse.trend.direction === 'down') return 'var(--context)'
+  return 'var(--surface)'
 }
 
 function trendArrow(pulse: Pulse | null | undefined): string {
@@ -47,8 +48,9 @@ function trendArrow(pulse: Pulse | null | undefined): string {
 // scaled down for country-level points so they don't dominate the city
 // markers they sit alongside.
 function markerRadius(pulse: Pulse | null | undefined, isCountry: boolean): number {
-  const base = isCountry ? 3.5 : 6
-  const boost = isCountry ? 5 : 9
+  // Kept small: the regions underneath carry the Pressure Index.
+  const base = isCountry ? 2.5 : 3.5
+  const boost = isCountry ? 3 : 5
   if (!pulse) return base
   return base + (Math.max(0, Math.min(100, pulse.pulse)) / 100) * boost
 }
@@ -90,7 +92,7 @@ function MapInfoPanel({
           <div className="map-info-score-row">
             <div className="map-info-score">
               <strong>{Math.round(pulse.pulse)}</strong>
-              <span className={`badge badge-${scoreStatus(pulse.pulse) === 'Strong' ? 'good' : scoreStatus(pulse.pulse) === 'Moderate' ? 'warn' : 'bad'}`}>
+              <span className="badge badge-neutral">
                 {scoreStatus(pulse.pulse)}
               </span>
             </div>
@@ -136,10 +138,10 @@ function TrendingPanel({ movers, onSelect }: { movers: { up: Mover[]; down: Move
 
   return (
     <div className="map-trending-panel">
-      <p className="eyebrow">Trending now</p>
+      <p className="eyebrow">Live Pulse movers · context</p>
       <div className="map-trending-columns">
         <div>
-          <p className="mini-label positive">Rising</p>
+          <p className="mini-label map-trend-up">Rising</p>
           <ul>
             {movers.up.map(({ place, pulse }) => (
               <li key={place.id}>
@@ -154,7 +156,7 @@ function TrendingPanel({ movers, onSelect }: { movers: { up: Mover[]; down: Move
           </ul>
         </div>
         <div>
-          <p className="mini-label caution">Falling</p>
+          <p className="mini-label map-trend-down">Falling</p>
           <ul>
             {movers.down.map(({ place, pulse }) => (
               <li key={place.id}>
@@ -318,14 +320,15 @@ export function EuropeMap({
             )}
           </div>
           <div className="map-legend">
+            <strong className="map-legend-title">Dots: live Pulse trend (context, not in the index)</strong>
             <span>
-              <i style={{ background: 'var(--status-good)' }} /> Trending up
+              <i style={{ background: 'var(--accent)' }} /> Trending up
             </span>
             <span>
-              <i style={{ background: 'var(--status-bad)' }} /> Trending down
+              <i style={{ background: 'var(--context)' }} /> Trending down
             </span>
             <span>
-              <i style={{ background: 'var(--status-warn)' }} /> Stable
+              <i style={{ background: 'var(--surface)', border: '1px solid var(--text-muted)' }} /> Stable
             </span>
             <span>
               <i style={{ background: 'var(--text-faint)' }} /> No data yet
@@ -352,14 +355,13 @@ export function EuropeMap({
                   center={[place.latitude, place.longitude]}
                   radius={markerRadius(pulse, isCountry)}
                   pathOptions={{
-                    // A bright ring + trend-colored fill reads as a clean
-                    // dot regardless of what's underneath (dark land vs.
-                    // darker water), rather than a flat blob that can blend
-                    // into the basemap.
-                    color: place.id === selectedId ? 'var(--text)' : 'rgba(238, 244, 249, .55)',
+                    // A white ring + trend-coloured fill reads as a clean
+                    // dot over the pressure-coloured regions underneath.
+                    // Trend colours avoid the pressure ramp on purpose.
+                    color: place.id === selectedId ? THEME.textStrong : THEME.text,
                     fillColor: trendColor(pulse),
-                    fillOpacity: place.id === selectedId ? 0.95 : 0.8,
-                    weight: place.id === selectedId ? 2.5 : 1.5,
+                    fillOpacity: place.id === selectedId ? 1 : 0.9,
+                    weight: place.id === selectedId ? 2.5 : 1.2,
                   }}
                   eventHandlers={{
                     click: () => {
@@ -374,8 +376,8 @@ export function EuropeMap({
         </div>
       </div>
       <p className="map-footnote">
-        Markers are curated destinations and countries: size shows Pulse strength, colour its trend. Regions show
-        official Eurostat indicators.
+        Regions show the Pressure Index and its official Eurostat indicators. Dots are curated destinations and
+        countries: size shows the live Pulse, colour its trend. The Pulse is context only and never enters the index.
         {unlocated > 0 && ` ${unlocated} destination${unlocated === 1 ? '' : 's'} not yet located.`}
       </p>
     </div>

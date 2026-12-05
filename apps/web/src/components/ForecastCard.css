@@ -80,22 +80,22 @@
 }
 
 .forecast-legend .swatch.actual {
-  border-color: #5fd3e8;
+  border-color: var(--chart-primary);
 }
 
 .forecast-legend .swatch.forecast {
   border-top-style: dashed;
-  border-color: #e8c26a;
+  border-color: var(--chart-secondary);
 }
 
 .forecast-legend .swatch.band {
   height: 9px;
   border: 0;
   border-radius: 2px;
-  background: rgba(232, 194, 106, 0.3);
+  background: var(--pressure-moderate-soft);
 }
 
 .forecast-legend .swatch.last-year {
   border-top-style: dotted;
-  border-color: rgba(163, 196, 224, 0.7);
+  border-color: var(--chart-muted);
 }

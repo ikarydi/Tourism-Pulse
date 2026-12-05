@@ -84,7 +84,7 @@
 }
 
 .overview-row:hover td {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface-hover);
 }
 
 .overview-name strong {
@@ -101,16 +101,11 @@
   font-size: 15px;
 }
 
-.overview-pulse.strong {
-  color: var(--status-good);
-}
-
-.overview-pulse.moderate {
-  color: var(--status-warn);
-}
-
+/* The Pulse is context: ink, never the pressure ramp's red/amber/green. */
+.overview-pulse.strong,
+.overview-pulse.moderate,
 .overview-pulse.weak {
-  color: var(--status-bad);
+  color: var(--text);
 }
 
 .overview-missing {

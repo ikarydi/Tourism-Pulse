@@ -19,7 +19,7 @@
   height: calc(100vh - 186px);
   min-height: 480px;
   width: 100%;
-  background: #050a10;
+  background: var(--map-sea);
 }
 
 .map-footnote {
@@ -34,6 +34,7 @@
   position: absolute;
   bottom: 20px;
   left: 20px;
+  max-width: calc(100% - 300px);
   z-index: 900;
   display: flex;
   flex-wrap: wrap;
@@ -60,7 +61,11 @@
   height: 8px;
   border-radius: 50%;
   display: inline-block;
-  box-shadow: 0 0 8px currentColor;
+}
+
+.map-legend-title {
+  color: var(--context);
+  font-weight: 600;
 }
 
 .map-info-panel {
@@ -165,7 +170,7 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  color: var(--status-warn);
+  color: var(--text-muted);
   font-size: 10px;
   margin-left: auto;
 }
@@ -176,11 +181,11 @@
 }
 
 .map-info-trend.up {
-  color: var(--status-good);
+  color: var(--accent);
 }
 
 .map-info-trend.down {
-  color: var(--status-bad);
+  color: var(--context);
 }
 
 .map-info-confidence {
@@ -233,7 +238,7 @@
   margin-top: 22px;
   width: 100%;
   background: var(--accent);
-  color: #051012;
+  color: var(--on-accent);
   border: none;
   border-radius: var(--radius-sm);
   padding: 12px 14px;
@@ -307,11 +312,11 @@
   height: 6px;
   border-radius: 50%;
   flex-shrink: 0;
-  background: var(--status-good);
+  background: var(--accent);
 }
 
 .map-trending-dot.down {
-  background: var(--status-bad);
+  background: var(--context);
 }
 
 .map-trending-empty {
@@ -397,7 +402,7 @@
   border: 1px solid var(--border-strong);
   color: var(--text);
   font-size: 12px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: var(--shadow-overlay);
 }
 
 .leaflet-tooltip.region-tooltip span {
@@ -411,4 +416,12 @@
 
 .map-layer-panel .segmented button {
   white-space: nowrap;
+}
+
+.mini-label.map-trend-up {
+  color: var(--accent);
+}
+
+.mini-label.map-trend-down {
+  color: var(--context);
 }

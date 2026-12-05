@@ -5,6 +5,7 @@ import { changeTone, compactNights, periodDate, periodLabel, plainPercent, signe
 import type { Attention, WikipediaInsight } from '../types/attention'
 import { PlotFigure } from './charts/PlotFigure'
 import './AttentionPanel.css'
+import { THEME } from '../lib/theme'
 
 const LANGUAGES_SHOWN = 8
 
@@ -17,19 +18,19 @@ function ViewsChart({ wiki }: { wiki: WikipediaInsight }) {
         height: 150,
         marginLeft: 44,
         marginTop: 10,
-        style: { background: 'transparent', color: '#8ea0b3', fontSize: '11px', overflow: 'visible' },
+        style: { background: 'transparent', color: THEME.text, fontSize: '11px', overflow: 'visible' },
         x: { type: 'utc', label: null },
         y: { grid: true, label: null, tickFormat: (value: number) => compactNights(value) },
         marks: [
-          Plot.areaY(data, { x: 'date', y: 'value', fill: '#5fd3e8', fillOpacity: 0.12, curve: 'monotone-x' }),
-          Plot.lineY(data, { x: 'date', y: 'value', stroke: '#5fd3e8', strokeWidth: 1.6, curve: 'monotone-x' }),
+          Plot.areaY(data, { x: 'date', y: 'value', fill: THEME.primary, fillOpacity: 0.12, curve: 'monotone-x' }),
+          Plot.lineY(data, { x: 'date', y: 'value', stroke: THEME.primary, strokeWidth: 1.6, curve: 'monotone-x' }),
           Plot.tip(
             data,
             Plot.pointerX({
               x: 'date',
               y: 'value',
-              fill: '#101e2e',
-              stroke: 'rgba(163, 196, 224, 0.3)',
+              fill: THEME.tip.fill,
+              stroke: THEME.tip.stroke,
               title: (row: { date: Date; value: number }) =>
                 `${row.date.toLocaleDateString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' })}\n${compactNights(row.value)} views`,
             }),

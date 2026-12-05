@@ -43,3 +43,7 @@ export const OBSERVATORY_INDICATORS = [
   { key: 'seasonality_peak_share', short: 'Peak month' },
   { key: 'str_share', short: 'Rental share' },
 ] as const
+
+export function bandLabel(band: 'low' | 'moderate' | 'high'): string {
+  return band === 'low' ? 'Low' : band === 'moderate' ? 'Moderate' : 'High'
+}

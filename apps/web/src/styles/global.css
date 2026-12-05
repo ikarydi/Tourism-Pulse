@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&display=swap');
 @import './tokens.css';
 
 * {
@@ -6,7 +6,7 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -28,7 +28,8 @@ h4 {
   font-family: var(--font-display);
   color: var(--text);
   margin: 0;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
 }
 
 button,
@@ -49,7 +50,7 @@ a {
 /* --- shared primitives reused across every feature --- */
 
 .card {
-  background: linear-gradient(150deg, rgba(19, 33, 49, 0.9), rgba(9, 17, 26, 0.94));
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
@@ -57,10 +58,10 @@ a {
 
 .eyebrow {
   margin: 0 0 var(--space-2);
-  color: var(--accent);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
@@ -93,7 +94,7 @@ a {
 
 .badge-neutral {
   color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--surface-sunken);
 }
 
 .skeleton-text {
@@ -200,9 +201,9 @@ a {
    borders at the app's border tone. CSS rules win over Leaflet's inline
    SVG presentation attributes. */
 .leaflet-container .basemap-land {
-  fill: #13212f;
+  fill: var(--map-land);
   fill-opacity: 1;
-  stroke: rgba(163, 196, 224, 0.22);
+  stroke: var(--map-border);
   stroke-width: 0.6;
 }
 
@@ -215,7 +216,7 @@ a {
   gap: 6px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background: var(--surface-raised);
+  background: var(--surface);
   color: var(--text);
   font-size: 12px;
   font-weight: 600;
@@ -236,7 +237,11 @@ a {
 .button.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #05202a;
+  color: var(--on-accent);
+}
+
+.button.primary:hover:not(:disabled) {
+  color: var(--on-accent);
 }
 
 .button.primary:hover:not(:disabled) {
@@ -262,13 +267,13 @@ a {
 
 .field {
   width: 100%;
-  background: var(--bg);
+  background: var(--surface);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
   color: var(--text);
   font-size: 12px;
   padding: 7px 10px;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 .segmented {
@@ -346,13 +351,11 @@ a {
   height: 7px;
   border-radius: 50%;
   background: var(--status-good);
-  box-shadow: 0 0 8px var(--status-good);
   flex-shrink: 0;
 }
 
 .live-dot.busy {
   background: var(--status-warn);
-  box-shadow: 0 0 8px var(--status-warn);
 }
 
 .live-dot.off {
@@ -370,4 +373,108 @@ a {
   .skeleton {
     animation: none;
   }
+}
+
+/* --- Pressure Index primitives --- */
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.band-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.band-pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.band-pill.low {
+  color: var(--pressure-low);
+  background: var(--pressure-low-soft);
+}
+
+.band-pill.moderate {
+  color: var(--pressure-moderate);
+  background: var(--pressure-moderate-soft);
+}
+
+.band-pill.high {
+  color: var(--pressure-high);
+  background: var(--pressure-high-soft);
+}
+
+/* --- Context only: shown, never scored --- */
+
+.context-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px dashed var(--context-border);
+  background: var(--context-soft);
+  color: var(--context);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.context-section {
+  margin-top: var(--space-6);
+  padding: var(--space-5);
+  border: 1px dashed var(--context-border);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--context-soft) 45%, var(--bg));
+}
+
+.context-section-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-5);
+}
+
+.context-section-head h2 {
+  font-size: 22px;
+  margin-bottom: 4px;
+}
+
+.context-section-head p {
+  margin: 0;
+  max-width: 720px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.context-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px dashed var(--context-border);
+  border-radius: var(--radius-md);
+  background: var(--context-soft);
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.context-note strong {
+  color: var(--context);
 }

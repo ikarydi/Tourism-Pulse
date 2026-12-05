@@ -67,11 +67,11 @@
 }
 
 .attention-table tbody tr:hover {
-  background: rgba(163, 196, 224, 0.05);
+  background: var(--surface-hover);
 }
 
 .attention-table tbody tr.active {
-  background: rgba(95, 211, 232, 0.1);
+  background: var(--accent-soft);
 }
 
 .attention-name strong {

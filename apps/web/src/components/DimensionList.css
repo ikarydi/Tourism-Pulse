@@ -22,7 +22,7 @@
 
 .dimension-row:hover,
 .dimension-row.selected {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--surface-sunken);
 }
 
 .dimension-row-label {
@@ -38,7 +38,7 @@
 .dimension-row-track {
   height: 5px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
+  background: var(--surface-sunken);
   overflow: hidden;
 }
 
